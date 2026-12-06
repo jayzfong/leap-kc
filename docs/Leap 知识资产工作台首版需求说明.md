@@ -228,7 +228,7 @@ flowchart LR
 
 | 要点 | 说明 |
 |---|---|
-| 输入 | 记录号。客户编号和获准的项目范围由后端按任务范围带上，不让用户填 |
+| 输入 | 记录号。客户编号和获准的项目、用途范围由后端按任务范围带上，不让用户填 |
 | 查询 | 只用预设的参数化查询模板，每张获准的表一个模板 |
 | 记录详情 | 字段值；出处，即导入批次和来源行，能按“客户编号＋来源记录号”回到原始台账；相关记录只沿维护人核准、带完整业务键的字段组合去查，每组对应一个预设模板，缺哪一环标哪一环 |
 | 推断关系 | 只有查询历史推断的规则，只在全局图里展示，不拿来查相关记录。方案第 7 节提到一条只按客户编号连接刊登观测和产品的推断规则，拿它查会把同一客户的每款产品都列成相关。还没有核准组合的，相关记录一栏标「待核对」 |
@@ -243,7 +243,7 @@ flowchart LR
 | 浏览-03 | 按版本打开原件，打开前复核权限 | P0 | 1、10 |
 | 浏览-04 | 数据表目录树和表详情：授权范围内的行数、字段、关联术语 | P0 | 2 |
 | 浏览-05 | 全表行数只对有统计权限的人显示 | P0 | 10 |
-| 浏览-06 | 按记录号查记录：参数化模板，客户编号和项目范围由后端带上 | P0 | 2、3 |
+| 浏览-06 | 按记录号查记录：参数化模板，客户编号和项目、用途范围由后端带上 | P0 | 2、3 |
 | 浏览-07 | 记录出处：导入批次和来源行，能回到原始台账 | P0 | 2 |
 | 浏览-08 | 相关记录只沿维护人核准的字段组合去查，缺的标“待关联”；没有核准组合的标「待核对」 | P0 | 3 |
 | 浏览-09 | 统一搜索：文件、表、字段、术语，相似名称不当关联 | P0 | — |
@@ -445,7 +445,7 @@ sequenceDiagram
   alt 不在范围内
     S-->>U: 权限受限（不含对象名称和数量）
   else 在范围内
-    S->>G: 用对应身份读取（业务记录用该客户的查询身份，只读授权视图，项目范围绑进查询）
+    S->>G: 用对应身份读取（业务记录用该客户的查询身份，只读授权视图，项目和用途范围绑进查询）
     G-->>S: 结果
     S->>S: 回放内容逐项核对归属（权限-13），写审计日志
     S-->>U: 范围内的结果
@@ -457,7 +457,7 @@ sequenceDiagram
 | 编号 | 需求 | 优先级 | 验收 |
 |---|---|---|---|
 | 权限-01 | 后端核验：登录人的授权和任务范围取交集，适用于列表、详情、图谱、回放、缓存和深链接。浏览器不直连 Google Cloud | P0 | 10 |
-| 权限-02 | BigQuery 业务记录用客户专属的查询身份，只读该客户的授权视图，读不到底表；查询里同时写上客户条件，方便审计。客户视图只隔离客户：项目级的表，由服务端在取明细和计数之前把获准的项目范围绑进查询（方案第 5 节），不在后端事后过滤 | P0 | 10 |
+| 权限-02 | BigQuery 业务记录用客户专属的查询身份，只读该客户的授权视图，读不到底表；查询里同时写上客户条件，方便审计。客户视图只隔离客户：项目级的表，由服务端在取明细和计数之前把获准的项目和用途范围（或等价的可见记录范围）绑进查询（方案第 5 节），不在后端事后过滤 | P0 | 10 |
 | 权限-03 | 原件按桶、对象名和版本号授权，预览前复核 | P0 | 1、10 |
 | 权限-04 | 全表统计、会话、查询明细和原始事件分别授权 | P0 | 10 |
 | 权限-05 | 两个标签页各按自己地址里的任务范围取数，互不影响 | P0 | 10 |
@@ -513,7 +513,7 @@ sequenceDiagram
 | 按版本打开原件 | objects.get `GET /b/{b}/o/{o}?generation={g}` | 对象名里的斜杠编码为 %2F。默认取元数据，预览内容加 alt=media | storage.objects.get |
 | 选数据集 | datasets.list `GET /projects/{p}/datasets`，datasets.get `GET /projects/{p}/datasets/{d}` | 列表只含调用身份有权读取的数据集；点开读说明和位置 | bigquery.datasets.get |
 | 浏览表和字段 | tables.list `GET /projects/{p}/datasets/{d}/tables`，tables.get `GET /projects/{p}/datasets/{d}/tables/{t}` | 表清单读 tableReference 和 type；详情读 schema.fields[] 里的名称、类型、模式、说明和嵌套字段 | bigquery.tables.list、bigquery.tables.get |
-| 按记录号查记录、范围内行数 | jobs.query `POST /projects/{p}/queries` | 后端执行固定的 SELECT 模板：useLegacySql=false、parameterMode=NAMED，queryParameters 里绑定客户编号和记录号；项目级的表同时绑定获准的项目范围，行数也用同一个带范围的查询来数；location=US | bigquery.jobs.create；客户身份对授权视图的数据读取权限（bigquery.tables.getData） |
+| 按记录号查记录、范围内行数 | jobs.query `POST /projects/{p}/queries` | 后端执行固定的 SELECT 模板：useLegacySql=false、parameterMode=NAMED，queryParameters 里绑定客户编号和记录号；项目级的表同时绑定获准的项目和用途范围，行数也用同一个带范围的查询来数；location=US | bigquery.jobs.create；客户身份对授权视图的数据读取权限（bigquery.tables.getData） |
 | 等结果、翻页 | jobs.getQueryResults `GET /projects/{p}/queries/{jobId}` | 沿用 jobReference 里的 projectId、jobId 和 location；jobComplete 为 false 就继续等；按 pageToken 取下一页 | 同上 |
 | 检索表或术语 | searchEntries `POST /projects/{p}/locations/global:searchEntries` | query 和 scope=projects/{p} 放在地址的查询参数里，请求体留空；取 results[].dataplexEntry.name；返回 unreachable 时标明覆盖范围 | dataplex.projects.search 和来源元数据的读取权限 |
 | 条目详情 | lookupEntry `GET /projects/{p}/locations/{loc}:lookupEntry` | 传 entry={entry}，需要时用 view=FULL 读切面 | 来源元数据的读取权限 |
