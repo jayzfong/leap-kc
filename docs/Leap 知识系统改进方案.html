@@ -154,9 +154,129 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset
 .note{font-size:14px;color:var(--mut)}
 footer{font-size:14px;color:var(--mut)}
 footer ul{padding-left:1.2em;margin:8px 0 0}
+.menus{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;counter-reset:m}
+.menus li{border-top:3px solid var(--ink);padding-top:10px}
+.menus li::before{counter-increment:m;content:"一级菜单 " counter(m);display:block;font-size:12px;font-weight:800;color:var(--mag);letter-spacing:.04em}
+.menus h3{margin:2px 0 6px;font-size:19px;display:flex;align-items:baseline;gap:8px}
+.menus h3 a{color:var(--ink);text-decoration:none}
+.menus h3 a:hover{color:var(--mag)}
+.menus h3 small{font-size:12px;font-weight:700;color:var(--mut)}
+.menus p{font-size:15px;margin:0 0 6px}
+.menus .q{font-weight:700}
+.h3s{font-size:13px;font-weight:700;color:var(--mag);margin-left:10px}
+#workbench h3[id]{margin-top:40px}
+.app{background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0 0}
+.app-top{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:0 14px;border-bottom:1px solid var(--line);font-size:14px}
+.app-top>b{font-weight:800;padding:10px 0}
+.app-nav{display:flex;flex-wrap:wrap;gap:0 18px}
+.app-nav span{padding:10px 0 7px;border-bottom:3px solid transparent;color:var(--mut);white-space:nowrap}
+.app-nav span.on{color:var(--ink);font-weight:800;border-bottom-color:var(--mag)}
+.app-flt{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+.app-flt span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:13px;white-space:nowrap}
+.app-bd{padding:14px;font-size:14px;line-height:1.55}
+.app h5{font-size:14px;font-weight:800;margin:0 0 8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;align-items:baseline}
+.app h5 small{font-size:12px;font-weight:600;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.tiles div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.tiles b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.tiles span{display:block;font-size:13px;font-weight:700}
+.tiles small{display:block;font-size:12px;color:var(--mut)}
+.ov{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 24px}
+table.mini{font-size:13px;line-height:1.5}
+table.mini th,table.mini td{padding:5px 8px}
+table.mini th{font-size:12px;border-bottom-width:1.5px}
+td.warn{color:var(--brn);font-weight:800}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.todo li b{font-weight:700}
+.todo li span{color:var(--mut);font-size:13px}
+.feed{margin-top:12px;padding:8px 10px;background:var(--sea);border-radius:8px;font-size:13px}
+.srcs{margin-top:10px;font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.srcs .rf{border:1.5px solid var(--ink);color:var(--ink);border-radius:6px;padding:0 10px;font-weight:700}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;border-bottom:1px solid var(--line);margin:-4px 0 12px}
+.subtabs span{padding:4px 0 6px;border-bottom:2px solid transparent;color:var(--mut)}
+.subtabs span.on{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
+.subtabs .sch{margin-left:auto;border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13px;margin-bottom:6px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.br{display:grid;grid-template-columns:14em minmax(0,1fr) 15em;gap:14px}
+.gw{display:grid;grid-template-columns:14em minmax(0,1fr) 15em;gap:14px;align-items:start}
+.tree{list-style:none;margin:0;padding:0;font:12.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.tree em{font-style:normal;color:var(--mut);font-size:12px;margin-left:6px}
+.tree ul{list-style:none;margin:2px 0 4px;padding-left:12px;border-left:1px solid var(--line)}
+.tree .on{background:var(--magt);color:var(--mag);font-weight:700;border-radius:4px;padding:0 4px;margin-left:-4px}
+.tdesc{font-size:13px;margin:0 0 8px}
+.drw{border-left:1px solid var(--line);padding-left:14px}
+.drw dl{display:grid;grid-template-columns:3em minmax(0,1fr);gap:4px 8px;margin:0 0 10px;font-size:13px}
+.drw dt{color:var(--mut)}
+.drw dd{margin:0}
+.pairs{display:grid;gap:3px;margin:0 0 10px;font-size:13px}
+.pairs span{color:var(--mut)}
+.pairs code{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.edge{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 0 8px}
+.rel{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+.rel li{border:1.5px solid var(--ink);border-radius:8px;padding:3px 9px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.rel li.gap{border-style:dashed;border-color:var(--mag);color:var(--mag);font-weight:700}
+.gside p{font-size:13px;margin:0 0 8px}
+.gside .sch{border:1.5px solid var(--ink);border-radius:6px;padding:3px 8px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.lg{list-style:none;padding:0;margin:8px 0 0;font-size:12px;color:var(--mut)}
+.lg li{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.lg i{display:inline-block;flex:none;width:22px;height:0;border-top:1.5px solid var(--ink)}
+.lg i.t{border-top-style:dashed}
+.lg i.s{border-top:3.5px solid var(--mag)}
+.gcv{display:block;width:100%;max-width:560px;min-width:460px;height:auto;margin:0 auto}
+.gcv .nd{fill:var(--pan);stroke:var(--ink);stroke-width:1.5}
+.gcv .nc{fill:var(--magt);stroke:var(--mag);stroke-width:2}
+.gcv .nt{fill:var(--sea);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.gcv .e{stroke:var(--ink);stroke-width:1.5}
+.gcv .et{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.gcv .es{stroke:var(--mag);stroke-width:3.5}
+.gcv text{fill:var(--ink);font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
+.gcv .lb2{font-size:11px;fill:var(--mut);paint-order:stroke;stroke:var(--pan);stroke-width:4px;stroke-linejoin:round}
+.gcv .lbs{fill:var(--mag);font-weight:700}
+.spec{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px 18px;margin:14px 0 0;font-size:15px;max-width:62em}
+.spec dt{font-weight:800}
+.spec dd{margin:0}
+.rules li{max-width:52em}
+details.later{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+details.later summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details.later summary::-webkit-details-marker{display:none}
+details.later summary::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}
+details.later[open] summary::before{transform:rotate(90deg)}
+details.later summary:hover{color:var(--mag)}
+.bar.w{background:var(--brn)}
+.cw{display:grid;grid-template-columns:14em minmax(0,1fr) 15em;gap:14px;align-items:start}
+.turns,.qs{list-style:none;padding:0;margin:0 0 12px;font-size:13px}
+.turns li,.qs li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;padding:3px 8px;border-radius:6px}
+.turns li small,.qs li small{color:var(--mut);font-size:12px}
+.turns li.ses{padding:6px 0 1px;font-weight:800;border-radius:0}
+.turns li.on,.qs li.on{background:var(--magt);color:var(--mag);font-weight:700}
+.turns li.on small,.qs li.on small{color:var(--mag)}
+.turns .st{border:1.5px dashed var(--mut);border-radius:4px;padding:0 5px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:7px;overflow:hidden;font-size:13px;margin:0 0 8px}
+.seg span{padding:2px 12px}
+.seg span.on{background:var(--ink);color:var(--pan)}
+.gcv.kg{max-width:700px;min-width:600px}
+.gcv .nh{fill:var(--magt);stroke:var(--mag);stroke-width:2}
+.gcv .nm{fill:var(--pan);stroke:var(--ink);stroke-width:1.5}
+.gcv .ds{font-size:10.5px;fill:var(--mut)}
+.gcv .ed{stroke:var(--ink);stroke-width:2;stroke-dasharray:2 3}
+.gcv .bdg{fill:var(--mag)}
+.gcv .bdt{fill:var(--pan);font-size:11px;font-weight:700}
+.lg-row{display:flex;flex-wrap:wrap;gap:4px 18px}
+.lg i.lk{border-top:2px dotted var(--ink)}
+.ans{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ans .ab{font-weight:800}
+.ans .cite{color:var(--mag);font-weight:700;margin-left:auto}
+.feed{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.feed.alt{background:var(--magt);margin-top:6px}
+.feed .go{margin-left:auto;font-weight:700;color:var(--mag)}
 @media(max-width:900px){.three,.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.top,.two,.wfs,.dec{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.three,.layers{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;font-weight:800;font-size:13px;color:var(--mut)}.stack td:empty{display:none}.gr{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:5.5em minmax(0,1fr) auto}.cnt b,.diff b{font-size:18px}}
+@media(max-width:1220px){.cw{grid-template-columns:14em minmax(0,1fr)}.cw .drw{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
+@media(max-width:1100px){.menus{grid-template-columns:repeat(2,minmax(0,1fr))}.gw{grid-template-columns:14em minmax(0,1fr)}.gw .drw{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
+@media(max-width:900px){.menus,.ov,.br,.gw,.cw{grid-template-columns:minmax(0,1fr)}.drw{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.app-flt,.subtabs .sch{margin-left:0}.spec{grid-template-columns:minmax(0,1fr);gap:2px}.spec dd{margin-bottom:10px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -223,7 +343,7 @@ footer ul{padding-left:1.2em;margin:8px 0 0}
 <text class="lb" x="16" y="408">原样落地</text>
 <text class="lb" x="16" y="522">来源</text>
 
-<rect class="bx" x="150" y="24" width="210" height="74" rx="6"/><text class="h" x="255" y="55" text-anchor="middle">工作台</text><text class="s" x="255" y="76" text-anchor="middle">档案·投递·审核·回放</text>
+<rect class="bx" x="150" y="24" width="210" height="74" rx="6"/><text class="h" x="255" y="47" text-anchor="middle">工作台</text><text class="s" x="255" y="68" text-anchor="middle">首版 4 个一级菜单</text><text class="s" x="255" y="87" text-anchor="middle">后续再加 3 个</text>
 <rect class="bx" x="370" y="24" width="210" height="74" rx="6"/><text class="h" x="475" y="55" text-anchor="middle">KOL · PR · Video Agent</text><text class="s" x="475" y="76" text-anchor="middle">共用工具，各自提示词与评分表</text>
 <rect class="bx" x="590" y="24" width="210" height="74" rx="6"/><text class="h" x="695" y="55" text-anchor="middle">Gemini Enterprise</text><text class="s" x="695" y="76" text-anchor="middle">许可恢复后的第二入口</text>
 
@@ -388,14 +508,269 @@ footer ul{padding-left:1.2em;margin:8px 0 0}
 </ul>
 </div>
 </div>
-<p style="margin-top:18px">规则只有一条：不写针对单题的正则，任何改动在封存集上不能降分。结果写进 BigQuery，在工作台里看趋势。</p>
+<p style="margin-top:18px">规则只有一条：不写针对单题的正则，任何改动在封存集上不能降分。结果写进 BigQuery，在工作台 Agent 调用记录的评测页签里看趋势。</p>
 </div></section>
 
 <section class="band" id="workbench"><div class="in">
-<h2>工作台：先做业务每天要用的四个页面</h2>
-<p>首版方案的四个入口（资产总览、资产浏览器、全局关系图、调用记录）偏向“看系统”。建议主入口换成“干活”的页面，原来四个入口归到治理视图。对照触脉的工作台，项目档案和资料投递对应它的 Connections 与 Enrichment，起草与审核对应 Agent Playground，依据与回放对应 Traces &amp; Evaluations。</p>
+<h2>工作台：首版做四个一级菜单</h2>
+<p>首版工作台设四个一级菜单：资产总览、资产浏览器、全局资产关系图、Agent 调用记录，全部只读。前三个回答公司有哪些资料、放在哪里、彼此有什么关系；Agent 调用记录回看 Agent 每一轮查了哪些表、读了哪些资料、引用了什么，并把它们画成和 Knowledge Catalog 一样带关系的知识图谱。补资料继续走现有渠道，交完回到工作台核对。后续阶段再加三个一级菜单，一共七个。</p>
+<ol class="menus">
+<li><h3><a href="#wb-1">资产总览</a><small>首页</small></h3><p class="q">有多少资料，最近进来了什么，还有哪些要核对</p><p>数字卡片、按业务的分布、待核对清单、最近新增、数据源状态</p></li>
+<li><h3><a href="#wb-2">资产浏览器</a></h3><p class="q">原件在哪，这张表记录什么，这条记录从哪来</p><p>两个二级页签：文件（桶、目录、文件）和数据表（数据集、表、字段），共用一个详情抽屉</p></li>
+<li><h3><a href="#wb-3">全局资产关系图</a></h3><p class="q">一张表或一个术语，在目录里登记了哪些关系</p><p>从一张表或一个术语出发，每次展开一层，点连线看两端字段和目录出处</p></li>
+<li><h3><a href="#wb-4">Agent 调用记录</a></h3><p class="q">这一轮查了哪些表、读了哪些资料、引用了什么</p><p>会话和步骤列表；本轮用到的表、资料和术语画成带关系的知识图谱；回答原句对照出处</p></li>
+</ol>
+<p class="note" style="margin-top:12px">四个菜单互相跳转：总览里的数字和待核对事项进浏览器；浏览器的表详情可以在关系图中打开，关系图的节点可以回到浏览器；调用记录里的任一节点可以在全局关系图中展开，总览上的 Agent 调用点开就是回放。对照触脉的七个菜单，这四个分别对应它的 Overview、Asset Explorer、Context Graph 和 Traces &amp; Evaluations。</p>
+
+<h3 id="wb-1">资产总览<span class="h3s">一级菜单 · 首页</span></h3>
+<p>打开工作台先看到这一页。选定客户和业务后，看有多少资料、最近进来了什么、哪些还要核对。</p>
+<figure class="app" aria-label="资产总览线框">
+<div class="app-top"><b>Leap 知识资产工作台</b><div class="app-nav"><span class="on">资产总览</span><span>资产浏览器</span><span>全局资产关系图</span><span>Agent 调用记录</span></div><div class="app-flt"><span>客户 Momcozy（c001）</span><span>业务 全部</span></div></div>
+<div class="app-bd">
+<div class="tiles">
+<div><b>1</b><span>原件</span><small>客户桶 0 · 共用桶 1</small></div>
+<div><b>39</b><span>表与视图</span><small>38 张表 · 1 个视图</small></div>
+<div><b>1,004</b><span>字段路径</span><small>含嵌套字段</small></div>
+<div><b>94</b><span>业务术语</span><small>86 个已关联资产</small></div>
+<div><b>—</b><span>已登记关系</span><small>从 leap_* 重新计数</small></div>
+</div>
+<div class="ov">
+<div><h5>按业务<small>点一行进浏览器</small></h5>
+<table class="mini"><thead><tr><th>业务</th><th>表</th><th>原件</th><th>最近采集</th></tr></thead><tbody>
+<tr><td>KOL</td><td>12</td><td>0</td><td class="warn">10/28</td></tr>
+<tr><td>PR</td><td>12 + 1 视图</td><td>1（共用 SOP）</td><td class="warn">10/28</td></tr>
+<tr><td>Video</td><td>9</td><td>0</td><td>12/2</td></tr>
+<tr><td>共用、原始台账</td><td>3、2</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div><h5>待核对<small>点一项看清单</small></h5>
+<ul class="todo">
+<li><b>成片版本待关联</b><span>Video 原帖 #1456</span></li>
+<li><b>原件未归档</b><span>母片、签批、后台视频洞察</span></li>
+<li><b>超过 30 天没有新采集</b><span>KOL、PR，最近一次 10/28</span></li>
+<li><b>没有术语关联的表</b><span>Video 9 张</span></li>
+<li><b>目录关联指向旧数据集</b><span>18 条</span></li>
+</ul></div>
+</div>
+<div class="feed"><b>最近新增</b>　12/2　leap_video 补入原帖 #1456：发布 1 条、表现观测 4 条、镜头分析 1 版</div>
+<div class="feed alt"><b>Agent 调用</b>　12/3　KOL 追问：6 次查询、5 张表<span class="go">去回放</span></div>
+<div class="srcs"><span>Cloud Storage 09:12</span><span>BigQuery 09:12</span><span>Knowledge Catalog 09:11</span><span>Agent 调用 09:10</span><span class="rf">刷新</span></div>
+</div>
+</figure>
+<p class="note" style="margin-top:8px">计数取自 12 月上旬的云端核查记录，刷新时间是示意。</p>
+<dl class="spec">
+<dt>页面内容</dt><dd>五个数字（原件、表与视图、字段路径、业务术语、已登记关系），按业务的分布，待核对清单，最近新增和最近的 Agent 调用，各数据源（含调用记录）最近一次成功读取的时间。</dd>
+<dt>点击去向</dt><dd>点数字或业务行，进资产浏览器，带上同样的筛选。点待核对事项，打开对应资产的详情；“未登记关系”一类直接进关系图。点 Agent 调用，进调用记录看这一轮的回放。</dd>
+<dt>待核对</dt><dd>每项显示负责人，没指定的显示“未指定”。项目归属还没登记的记录单独列一类。</dd>
+<dt>取数</dt><dd>Cloud Storage 文件清单（只读允许的桶和前缀），BigQuery 的数据集、表和字段，Knowledge Catalog 的条目、术语和关系。最近新增取 leap_raw 的导入批次和文件更新时间，Agent 调用取已同步的会话记录。</dd>
+<dt>显示规则</dt><dd>分页读完才显示总数。空结果、未核实、权限受限分开提示。资料是否齐备按约定的必交清单判断，清单没配置时显示“待确认提交范围”。</dd>
+</dl>
+
+<h3 id="wb-2">资产浏览器<span class="h3s">一级菜单</span></h3>
+<p>找原件、看表、查一条记录的出处。文件和数据表是两个二级页签，共用搜索框和右侧的详情抽屉。</p>
+<figure class="app" aria-label="资产浏览器线框">
+<div class="app-top"><b>Leap 知识资产工作台</b><div class="app-nav"><span>资产总览</span><span class="on">资产浏览器</span><span>全局资产关系图</span><span>Agent 调用记录</span></div><div class="app-flt"><span>客户 Momcozy（c001）</span><span>业务 Video</span></div></div>
+<div class="app-bd">
+<div class="subtabs"><span>文件</span><span class="on">数据表</span><span class="sch">搜索文件、表、字段、术语</span></div>
+<div class="br">
+<ul class="tree">
+<li>leap_common<em>3</em></li>
+<li>leap_raw<em>2</em></li>
+<li>leap_kol<em>12</em></li>
+<li>leap_pr<em>12+1</em></li>
+<li>leap_video<em>9</em>
+<ul><li>video_tasks</li><li>reference_case_versions</li><li>creative_tests</li><li>script_versions</li><li>video_versions</li><li>content_approvals</li><li><span class="on">publications</span></li><li>performance_observations</li><li>reviews</li></ul></li>
+</ul>
+<div>
+<h5><span class="mono">leap_video.publications</span><small>表 · 平台发布</small></h5>
+<p class="tdesc">一版成片在一个平台账号的一次发布。和 leap_pr.publications（媒体刊登页）不是同一张表。</p>
+<div class="kv"><span>c001 1 行</span><span>全表 1 行</span><span>更新 12/2</span><span>术语关联 0</span></div>
+<table class="mini"><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody>
+<tr><td class="mono">client_id</td><td>STRING</td><td>客户编号</td></tr>
+<tr><td class="mono">publication_id</td><td>STRING</td><td>发布记录号</td></tr>
+<tr><td class="mono">video_version_id</td><td>STRING</td><td>所用成片版本</td></tr>
+<tr><td class="mono">load_batch_id</td><td>STRING</td><td>导入批次</td></tr>
+</tbody></table>
+<div class="btns" style="margin-top:10px"><span>按记录号查</span><span>在关系图中打开</span></div>
+</div>
+<div class="drw">
+<h5>原帖 #1456</h5>
+<dl><dt>账号</dt><dd>New mom Life · Facebook</dd><dt>上线</dt><dd>2026-09-22 14:45 UTC</dd><dt>出处</dt><dd>导入批次和来源行，可回原台账</dd></dl>
+<ul class="rel"><li>表现观测<b>4 条</b></li><li>镜头分析<b>1 版</b></li><li class="gap">成片版本<b>待关联</b></li></ul>
+<div class="btns"><span class="pri">打开原帖</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p class="note" style="margin-top:8px">字段列表是示意，以 BigQuery 表结构为准。#1456 的账号、上线时间和关联条数取自 12 月 2 日的入库记录。</p>
+<dl class="spec">
+<dt>文件页签</dt><dd>桶 → 目录 → 文件。详情显示类型、大小、版本和更新时间。原件地址、文件版本和业务记录号都对得上，才显示“已关联业务记录”。打开原件前再核一次权限。</dd>
+<dt>数据表页签</dt><dd>数据集 → 表或视图 → 字段。表详情显示说明、本客户行数和全表行数（分开列）、最近更新，以及每个字段的类型、说明和关联术语。</dd>
+<dt>查记录</dt><dd>在表详情里按记录号查一条记录。后端只用预设的参数化查询，自动带上客户编号。记录详情列出导入批次和来源行，并沿已登记的关系列出相关记录，缺哪一环标哪一环。</dd>
+<dt>点击去向</dt><dd>表详情可以“在关系图中打开”。字段上的术语点开看定义。</dd>
+<dt>取数</dt><dd>Cloud Storage 按允许的桶和前缀分页列出文件，按版本读原件。BigQuery 读数据集、表和字段，业务记录只走参数化查询。</dd>
+<dt>边界</dt><dd>相似的文件名只用于搜索，不当作关联。</dd>
+</dl>
+
+<h3 id="wb-3">全局资产关系图<span class="h3s">一级菜单</span></h3>
+<p>看一张表或一个术语在目录里登记了哪些关系。从起点出发，每次只展开相邻的一层。</p>
+<figure class="app" aria-label="全局资产关系图线框">
+<div class="app-top"><b>Leap 知识资产工作台</b><div class="app-nav"><span>资产总览</span><span>资产浏览器</span><span class="on">全局资产关系图</span><span>Agent 调用记录</span></div><div class="app-flt"><span>客户 Momcozy（c001）</span><span>业务 KOL</span></div></div>
+<div class="app-bd">
+<div class="gw">
+<div class="gside">
+<p class="sch">leap_kol.collaborations</p>
+<p>关系类型：全部　展开：1 层</p>
+<div class="kv"><span>本层 5 个节点</span><span>4 条连线</span></div>
+<ul class="lg"><li><i></i>目录登记的表间关系</li><li><i class="t"></i>术语关联</li><li><i class="s"></i>当前选中</li></ul>
+</div>
+<div class="scroll"><svg class="gcv" viewBox="0 0 520 290" role="img" aria-label="以 leap_kol.collaborations 为起点展开一层：连到 leap_kol.creators、leap_kol.campaigns、leap_kol.videos 和术语“合作状态”。选中的是合作表到达人表的连线。">
+<line class="es" x1="260" y1="145" x2="95" y2="40"/>
+<line class="e" x1="260" y1="145" x2="425" y2="40"/>
+<line class="e" x1="260" y1="145" x2="425" y2="250"/>
+<line class="et" x1="260" y1="145" x2="95" y2="250"/>
+<rect class="nc" x="155" y="122" width="210" height="46" rx="8"/><text x="260" y="150" text-anchor="middle" font-weight="700">leap_kol.collaborations</text>
+<rect class="nd" x="10" y="20" width="170" height="40" rx="8"/><text x="95" y="45" text-anchor="middle">leap_kol.creators</text>
+<rect class="nd" x="340" y="20" width="170" height="40" rx="8"/><text x="425" y="45" text-anchor="middle">leap_kol.campaigns</text>
+<rect class="nd" x="340" y="230" width="170" height="40" rx="8"/><text x="425" y="255" text-anchor="middle">leap_kol.videos</text>
+<rect class="nt" x="10" y="230" width="170" height="40" rx="20"/><text x="95" y="255" text-anchor="middle">术语 · 合作状态</text>
+<text class="lb2 lbs" x="160" y="86" text-anchor="middle">creator_id</text>
+<text class="lb2" x="360" y="86" text-anchor="middle">campaign_id</text>
+<text class="lb2" x="360" y="210" text-anchor="middle">video_links</text>
+<text class="lb2" x="160" y="210" text-anchor="middle">collaboration_status</text>
+</svg></div>
+<div class="drw">
+<h5>连线详情</h5>
+<p class="edge">collaborations → creators</p>
+<div class="pairs"><span>关联字段</span><code>client_id = client_id</code><code>creator_id = creator_id</code></div>
+<dl><dt>类型</dt><dd>多对一</dd><dt>出处</dt><dd>目录关系（schema-join）</dd></dl>
+<div class="btns"><span>在资产浏览器打开</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p class="note" style="margin-top:8px">示例取 KOL 运营“从合作记录追到活动、达人和交付视频”的场景。合作表按 creator_id 连达人表、“合作状态”术语对应 collaboration_status，在之前的目录核查里确认过；其余连线是示意，首版从 leap_* 重新读取。</p>
+<dl class="spec">
+<dt>展开方式</dt><dd>起点居中，先展开直接相连的一层；点任一相邻节点，可以再展开一层。节点始终显示完整数据集名，leap_pr.publications（媒体刊登页）和 leap_video.publications（平台发布）不会混在一起。</dd>
+<dt>节点</dt><dd>表、术语和资料三类。术语连到它关联的字段，资料按记录里的原件地址和版本连到业务记录。Agent 调用记录用同一套画法。</dd>
+<dt>连线</dt><dd>表之间只画目录里登记过的关系，按关系编号去重。点连线看两端的表和字段、关系类型和目录出处。两边字段同名只当搜索线索，不画线。</dd>
+<dt>未登记的表</dt><dd>保留节点，标“未登记关系”，同时出现在资产总览的待核对里。</dd>
+<dt>取数</dt><dd>Knowledge Catalog 的条目检索、条目详情和条目关系接口。节点位置由工作台自己排。</dd>
+<dt>规模参考</dt><dd>12 月 4 日的旧版 Momcozy 图有 29 张表、104 条表间关系、107 条字段规则。首版从 leap_* 重新读取，分别计数。</dd>
+</dl>
+
+<h3 id="wb-4">Agent 调用记录<span class="h3s">一级菜单</span></h3>
+<p>按客户、Agent 和日期找到一次会话，回看每一轮查了哪些表、读了哪些资料、引用了什么。这一轮用到的表、资料和术语画成一张知识图谱，关系和 Knowledge Catalog 里登记的一致；点左边任一步，只高亮这一步用到的节点和连线。</p>
+<figure class="app" aria-label="Agent 调用记录线框">
+<div class="app-top"><b>Leap 知识资产工作台</b><div class="app-nav"><span>资产总览</span><span>资产浏览器</span><span>全局资产关系图</span><span class="on">Agent 调用记录</span></div><div class="app-flt"><span>客户 Momcozy（c001）</span><span>Agent KOL、PR</span><span>12 月</span></div></div>
+<div class="app-bd">
+<div class="cw">
+<div class="gside">
+<h5>会话<small>同步 09:10</small></h5>
+<ul class="turns">
+<li class="ses">KOL · 测试简报 1</li>
+<li>首问<small>查过 PR 刊登表，未引用</small></li>
+<li class="ses">KOL · 测试简报 2</li>
+<li class="on">首问<small>查过 PR 刊登表，引用 1 篇</small></li>
+<li class="ses">KOL · 12/3</li>
+<li>追问<small>6 次查询 · 5 张表</small></li>
+<li class="ses">PR</li>
+<li>追问<small class="st">本轮无新查询</small></li>
+</ul>
+<h5>这一轮的步骤</h5>
+<ul class="qs">
+<li>查阅目录<small>术语：产品型号</small></li>
+<li>查询<small>合作 → 产品</small></li>
+<li class="on">查询<small>产品 → PR 刊登</small></li>
+<li>读取资料<small>报道原文</small></li>
+</ul>
+</div>
+<div>
+<div class="seg"><span class="on">仅看本次</span><span>叠加全局</span></div>
+<div class="scroll"><svg class="gcv kg" viewBox="0 0 710 300" role="img" aria-label="测试简报 2 这一轮的知识图谱：术语产品型号关联到 leap_kol.collaborations；collaborations 连 leap_kol.creators 和 leap_common.products；products 经 leap_pr.publication_observations 连到 leap_pr.publications，再连到被引用的报道原文。选中的查询高亮了产品、刊登观测和刊登页三张表及两条连线。">
+<line class="et" x1="95" y1="60" x2="95" y2="127"/>
+<line class="e" x1="95" y1="173" x2="95" y2="240"/>
+<line class="e" x1="180" y1="150" x2="255" y2="150"/>
+<line class="es" x1="445" y1="150" x2="520" y2="150"/>
+<line class="es" x1="610" y1="173" x2="610" y2="240"/>
+<line class="ed" x1="520" y1="263" x2="445" y2="263"/>
+<rect class="nt" x="10" y="14" width="170" height="46" rx="23"/><text x="95" y="42" text-anchor="middle">术语 · 产品型号</text>
+<rect class="nd" x="10" y="127" width="170" height="46" rx="8"/><text class="ds" x="95" y="145" text-anchor="middle">leap_kol</text><text x="95" y="163" text-anchor="middle">collaborations</text>
+<rect class="nd" x="10" y="240" width="170" height="46" rx="8"/><text class="ds" x="95" y="258" text-anchor="middle">leap_kol</text><text x="95" y="276" text-anchor="middle">creators</text>
+<rect class="nh" x="255" y="127" width="190" height="46" rx="8"/><text class="ds" x="350" y="145" text-anchor="middle">leap_common</text><text x="350" y="163" text-anchor="middle" font-weight="700">products</text>
+<rect class="nh" x="520" y="127" width="180" height="46" rx="8"/><text class="ds" x="610" y="145" text-anchor="middle">leap_pr</text><text x="610" y="163" text-anchor="middle" font-weight="700">publication_observations</text>
+<rect class="nh" x="520" y="240" width="180" height="46" rx="8"/><text class="ds" x="610" y="258" text-anchor="middle">leap_pr</text><text x="610" y="276" text-anchor="middle" font-weight="700">publications</text>
+<path class="nm" d="M255 240H429L445 256V286H255Z"/><path class="nm" d="M429 240V256H445"/><text class="ds" x="350" y="258" text-anchor="middle">资料 · 刊登页</text><text x="350" y="276" text-anchor="middle">报道原文</text>
+<circle class="bdg" cx="255" cy="240" r="10"/><text class="bdt" x="255" y="244" text-anchor="middle">1</text>
+<text class="lb2" x="103" y="98">product_id</text>
+<text class="lb2" x="103" y="211">creator_id</text>
+<text class="lb2" x="217" y="142" text-anchor="middle">product_id</text>
+<text class="lb2 lbs" x="482" y="142" text-anchor="middle">product_id</text>
+<text class="lb2 lbs" x="602" y="211" text-anchor="end">publication_id</text>
+<text class="lb2" x="482" y="255" text-anchor="middle">原文链接</text>
+</svg></div>
+<ul class="lg lg-row"><li><i></i>目录登记的关系</li><li><i class="s"></i>这一步用到的关联</li><li><i class="t"></i>术语关联</li><li><i class="lk"></i>资料关联</li></ul>
+<div class="ans"><span class="ab">回答原句</span><span>“……［产品名］曾被媒体报道……”</span><span class="cite">［1］报道原文 · 回答中明确引用</span></div>
+</div>
+<div class="drw">
+<h5>查询：产品 → PR 刊登</h5>
+<dl><dt>状态</dt><dd>成功，作业记录已核实</dd><dt>表</dt><dd>3 张，跨 leap_common 和 leap_pr</dd><dt>连线</dt><dd>2 条，与目录吻合</dd><dt>采用</dt><dd>0 条，事件里没记关系编号</dd></dl>
+<div class="pairs"><span>产品 ↔ 刊登观测</span><code>client_id、product_id</code><span>刊登观测 ↔ 刊登页</span><code>client_id、publication_id</code></div>
+<div class="btns"><span>看 SQL</span><span>在全局关系图中打开</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p class="note" style="margin-top:8px">会话列表里的事实取自 12 月 4 日保存的《Agent 逐轮读表与连线核对》：两份 KOL 测试简报都查过 PR 刊登表，只有第二份在产品名旁引用了具体报道；12 月 3 日那次 KOL 追问共 6 次成功查询、涉及 5 张表；那次 PR 追问没有调用工具。图上的步骤、术语、其余表和字段是示意。</p>
+<dl class="spec">
+<dt>找到一次调用</dt><dd>按客户、Agent 和日期筛选会话。首问和每次追问各占一行；没有调用工具的轮次也保留，标“本轮无新查询”。</dd>
+<dt>知识图谱</dt><dd>这一轮查过的表、读过的资料、查阅过的术语都是节点，画法和全局资产关系图相同：表之间画目录登记的关系，术语连到它关联的字段，资料连到登记了它的业务记录。“仅看本次”只画这一轮用到的，“叠加全局”把目录里的其他资产淡化显示。</dd>
+<dt>逐步回看</dt><dd>左边按顺序列出查阅目录、查询、读取资料等步骤。点一步，只高亮这一步用到的节点和连线，右边显示这一步的详情。</dd>
+<dt>连线的依据</dt><dd>查询的连线取自成功执行的 SQL 里能识别的关联条件，表名用作业记录核对。字段和目录规则相符，标“与目录吻合”；SQL 用了而目录没登记，标“未登记关系”，同时进资产总览的待核对；工具事件明确记下了选用的关系编号，才标“本轮采用”。</dd>
+<dt>引用</dt><dd>成功读取过的表和资料标“本轮查过”。回答原句里有能定位的引用标记、链接或记录号，才标“回答中明确引用”，图上对应节点带上引用序号。点引用可以对照回答原句和资料出处。</dd>
+<dt>异常状态</dt><dd>日志不全标“记录待核实”，命中缓存标“使用缓存结果”，失败的查询保留失败状态。原始日志和 SQL 详情按权限查看。</dd>
+<dt>取数</dt><dd>Agent Engine 的会话和事件接口，按 invocationId 分轮；BigQuery 的作业记录，只有查询编号时查区域执行历史；Knowledge Catalog 的条目关系和术语关联；Cloud Storage 的资料版本。按事件时间增量同步，中断后从上次成功的位置补读，按稳定标识去重。</dd>
+<dt>首版范围</dt><dd>先接 KOL、PR 两个 Agent。Video 能读到同类事件、通过同样的验收后再接。阶段 1 再加证据对象、引用校验和“评测”页签。</dd>
+</dl>
+
+<h3>四个菜单共用的规则</h3>
+<ul class="tight rules">
+<li><b>筛选跟着走。</b>顶部的客户和业务筛选四个菜单共用，切换菜单时保留。客户下拉只列当前用户有权看的客户。</li>
+<li><b>一个详情抽屉。</b>文件、表、字段、术语和记录用同一个抽屉，抽屉里能跳到其他菜单。</li>
+<li><b>同一套图谱。</b>全局资产关系图和 Agent 调用记录用同一个图谱组件：节点分表、资料、术语三类，连线分表间关系、术语关联、资料关联，和 Knowledge Catalog 里登记的一致。</li>
+<li><b>权限在后端核。</b>先核客户、项目和用途，再读资产、会话和执行日志。共享表按 client_id 过滤，全表行数单列。直达链接同样校验，图谱只返回有权看的节点和连线。</li>
+<li><b>刷新看得见。</b>进入页面按需读取，可以手动刷新。每个数据源分别显示最近一次成功读取的时间；读不到时标明影响范围，用了缓存就注明缓存时间。</li>
+<li><b>状态词统一。</b>已关联、待关联、待核对、未登记关系、来源待核实、权限受限、本轮无新查询、记录待核实，四个菜单用同一套说法。</li>
+</ul>
+
+<h3>首版验收</h3>
+<table class="stack">
+<thead><tr><th>验收项</th><th>在哪个菜单</th><th>通过条件</th></tr></thead>
+<tbody>
+<tr><td><b>文件可回查</b></td><td>资产浏览器 · 文件</td><td>通过现有渠道归档一份获准文件，能找到它的客户、版本和更新时间，有权限的人能打开这个版本。</td></tr>
+<tr><td><b>记录能回到台账</b></td><td>资产浏览器 · 数据表</td><td>按 c001 找到一条发布或刊登记录，能按“客户编号＋来源记录号”回到原始台账。</td></tr>
+<tr><td><b>原帖能追到表现</b></td><td>资产总览 → 资产浏览器</td><td>从待核对进入原帖 #1456，能逐条打开 4 条表现观测和 1 版镜头分析；成片版本显示“待关联”。</td></tr>
+<tr><td><b>关联说得清</b></td><td>全局资产关系图</td><td>选一条已登记的关系，核对两端的表、字段和目录关系编号；未登记的表保留待核对状态。</td></tr>
+<tr><td><b>单次查询可回放</b></td><td>Agent 调用记录</td><td>选中 12 月 3 日的 KOL 追问，再选 08:44:23 的查询：图中突出 3 张表和 2 条连线，展开能核对 4 对字段和同一个查询编号。</td></tr>
+<tr><td><b>跨业务引用可追溯</b></td><td>Agent 调用记录</td><td>两份 KOL 测试简报都查过 PR 刊登表，只有第二份在产品名旁引用了具体报道：两轮都标“本轮查过”，只有第二份标“回答中明确引用”，能从原句打开那篇报道。</td></tr>
+<tr><td><b>图谱和目录一致</b></td><td>Agent 调用记录</td><td>调用图谱里每条表间连线都能在 Knowledge Catalog 找到对应关系；SQL 用了而目录没登记的关联标“未登记关系”，同时出现在资产总览的待核对里。</td></tr>
+<tr><td><b>新轮次可核对</b></td><td>Agent 调用记录</td><td>新提一个问题，刷新后能看到，重复同步只保留一份；那次 PR 追问显示 0 次工具调用；缺日志和失败的另列。Gemini Enterprise 许可恢复前，新问题通过 Agent Engine 的接口发起。</td></tr>
+<tr><td><b>权限和刷新有效</b></td><td>四个菜单</td><td>换不同客户的权限，测试列表、直达链接、关系图和会话；模拟一次读取失败，核对状态和最近同步时间。</td></tr>
+</tbody>
+</table>
+
+<h3>后续加入的一级菜单</h3>
+<p>四个菜单上线后，下面三个页面按阶段作为新的一级菜单加进来，和前四个并列，一共七个。原方案的“依据与回放”不再单独设菜单：阶段 1 证据对象和引用校验上线后，直接加进 Agent 调用记录；封存题集的评测也放在那里，作为“评测”页签。</p>
+<table class="stack">
+<thead><tr><th>菜单</th><th>什么时候加</th><th>前提</th></tr></thead>
+<tbody>
+<tr><td><b>项目档案</b></td><td>阶段 1</td><td>试点项目的飞书台账同步，项目编号统一。</td></tr>
+<tr><td><b>起草与审核</b></td><td>阶段 1 起草，阶段 2 审核写回</td><td>上下文服务和回答契约。对应触脉的 Agent Playground。</td></tr>
+<tr><td><b>资料投递</b></td><td>阶段 2</td><td>飞书应用同步和导入契约。对应触脉的 Enrichment Center。</td></tr>
+</tbody>
+</table>
+<details class="later"><summary>展开后续页面的线框</summary>
 <div class="wfs">
-<div class="wf"><h4>项目档案 <small>主入口</small></h4><div class="bd">
+<div class="wf"><h4>项目档案 <small>一个项目一页</small></h4><div class="bd">
 <div class="wfh"><b>美国哺乳枕 · Momcozy（c001）</b><span>Facebook、TikTok · 美国</span></div>
 <div class="row"><span>任务与范围</span><div class="meter"><i style="--p:100%"></i></div><em>已核</em></div>
 <div class="row"><span>产品口径</span><div class="meter"><i class="lo" style="--p:55%"></i></div><em>型号待核</em></div>
@@ -419,13 +794,14 @@ footer ul{padding-left:1.2em;margin:8px 0 0}
 <p><span class="tag t-g">待补</span>后台完播率未提供，还不能判断开头的留存。</p>
 <div class="btns" style="margin-top:12px"><span class="pri">通过</span><span>退改并写意见</span></div>
 </div></div>
-<div class="wf"><h4>依据与回放 <small>本次调用</small></h4><div class="bd">
+<div class="wf"><h4>调用记录 · 阶段 1 <small>加证据和引用校验</small></h4><div class="bd">
 <div class="cnt"><div><b>23</b>检索到</div><div><b>8</b>读取</div><div><b>5</b>引用</div><div><b>3</b>采用</div></div>
 <ul class="chk"><li class="ok">✓ 引用都在本次读取范围内</li><li class="ok">✓ 只用到 c001 的记录</li><li class="no">✗ 1 句指标缺采集时间，已退回重写</li></ul>
 <div class="calls">get_task_context(T-0412)　0.8 s<br>search_evidence("返岗 交接")　1.2 s<br>read_source(FBP00473)<br>get_metric_series(1456, plays)</div>
 </div></div>
 </div>
 <p class="note" style="margin-top:12px">线框中的比例、任务号和计数是示意。#1456、9,645,008 次播放、4 次观测和留言 FBP00473 取自已入库记录；“型号待核”“缺后台洞察”“缺母片授权”是 12 月 2 日核查列出的实际缺口。</p>
+</details>
 </div></section>
 
 <section class="band" id="roadmap"><div class="in">
@@ -436,13 +812,14 @@ footer ul{padding-left:1.2em;margin:8px 0 0}
 <div class="gr"><b>阶段 1 跑通一个项目</b><div class="track"><span class="bar m" style="--l:14.29%;--w:28.57%">约 4 周</span></div></div>
 <div class="gr"><b>阶段 2 三业务共用</b><div class="track"><span class="bar" style="--l:42.86%;--w:42.86%">约 6 周</span></div></div>
 <div class="gr"><b>阶段 3 常态运营</b><div class="track"><span class="bar o" style="--l:85.71%;--w:14.29%">持续</span></div></div>
+<div class="gr"><b>并行 四个一级菜单</b><div class="track"><span class="bar w" style="--l:0%;--w:42.86%">约 6 周 · 只读</span></div></div>
 </div>
 <table class="stack">
 <thead><tr><th>阶段</th><th>做什么</th><th>怎样算完成</th></tr></thead>
 <tbody>
-<tr><td><b>0 打底</b></td><td>定下待拍板的六件事。建仓库骨架。现有云资源写进 Terraform。在现有 38 张表上加行级策略，收窄服务账号。打开调用记录插件。整理种子题集，跑出基线分。</td><td>三种越权方式全部被拦。每次 Agent 调用在 BigQuery 里可查。基线分有记录。</td></tr>
-<tr><td><b>1 跑通一个项目</b></td><td>选定试点。飞书、视频工作台和平台导出只读同步。原件分页、分秒抽取。上下文服务第一版，先跑在现有表上。回答契约和引用校验。工作台的项目档案、依据面板和对话。</td><td>从原帖 #1456 一路追到成片版本、审核、表现快照和复盘决定，缺件显示负责人和回看时间。Video 封存集通过率明显高于基线，目标由业务定。</td></tr>
-<tr><td><b>2 三业务共用</b></td><td>KOL、PR 切到共享上下文服务，删除正则分支。统一业务模型和兼容视图。接入 Geoscope。起草审核结果写回。第二个客户做一次隔离演练。</td><td>三个 Agent 用同一套工具。接入新客户只改配置。三条业务线的封存集都不降分。</td></tr>
+<tr><td><b>0 打底</b></td><td>定下待拍板的六件事。建仓库骨架。现有云资源写进 Terraform。在现有 38 张表上加行级策略，收窄服务账号。打开调用记录插件。整理种子题集，跑出基线分。工作台四个一级菜单开工，只读。</td><td>三种越权方式全部被拦。每次 Agent 调用在 BigQuery 里可查。基线分有记录。</td></tr>
+<tr><td><b>1 跑通一个项目</b></td><td>选定试点。飞书、视频工作台和平台导出只读同步。原件分页、分秒抽取。上下文服务第一版，先跑在现有表上。回答契约和引用校验。工作台四个一级菜单按 c001 验收，KOL、PR 的调用能回放；再加项目档案和对话，调用记录加上证据对象、引用校验和评测。</td><td>四个一级菜单通过首版验收。从原帖 #1456 一路追到成片版本、审核、表现快照和复盘决定，缺件显示负责人和回看时间。Video 封存集通过率明显高于基线，目标由业务定。</td></tr>
+<tr><td><b>2 三业务共用</b></td><td>KOL、PR 切到共享上下文服务，删除正则分支。统一业务模型和兼容视图。接入 Geoscope。工作台加资料投递，起草审核结果写回。第二个客户做一次隔离演练。</td><td>三个 Agent 用同一套工具。接入新客户只改配置。三条业务线的封存集都不降分。</td></tr>
 <tr><td><b>3 常态运营</b></td><td>平台指标定时快照。复盘沉淀为可复用经验并登记许可。Netlify 看板退役。评估由 Ontology 平台承接业务对象层。</td><td>月度复盘能引用上月决定的后续结果。旧数据源停止写入。</td></tr>
 </tbody>
 </table>
@@ -460,12 +837,13 @@ footer ul{padding-left:1.2em;margin:8px 0 0}
 <li>六类资料框架和资料交付清单</li>
 <li>口径约定：未知留空，明确的 0 保留 0</li>
 <li>封存量表的盲测方法和 94 个业务术语</li>
+<li>首版工作台的四个入口：资产总览、资产浏览器、全局关系图、Agent 调用记录，都作为一级菜单先做</li>
 </ul></div>
 <div class="col"><h3><i style="background:var(--brn)"></i>改造</h3><ul class="tight">
 <li>更新规则从 xlsx 变成可执行的导入契约：YAML 配置、代码和自动对账</li>
 <li>核验报告变成自动检查：Dataform 断言、评测、越权测试</li>
 <li>Agent 自写 SQL 改为上下文服务和证据契约，SQL 只留给分析场景</li>
-<li>首版工作台的四个入口改为治理视图</li>
+<li>Agent 调用记录从只画表和连线，扩展为表、资料、术语一起画的知识图谱；阶段 1 再加证据和引用校验</li>
 <li>Agent Studio 导出的代码收进仓库，由 CI 部署</li>
 </ul></div>
 <div class="col"><h3><i style="background:var(--mag)"></i>停止</h3><ul class="tight">
@@ -484,7 +862,7 @@ footer ul{padding-left:1.2em;margin:8px 0 0}
 <li><p><b>每类数据以哪个系统为准。</b></p><p>建议：GEO 监测以 Geoscope 为准；项目、合作、稿件台账以飞书多维表格为准；脚本和分镜以视频工作台为准；平台表现以平台导出为准；Netlify 看板只作历史。</p></li>
 <li><p><b>试点项目。</b></p><p>建议美国哺乳枕：#1456 原帖和 4 次观测已入库，视频工作台有同品类护理枕项目的 7 个脚本版本条目和 28 个分镜，三条业务都讨论过这个案例。Air 1 作备选。</p></li>
 <li><p><b>资料投递入口。</b></p><p>建议业务继续用飞书。Leap 建一个飞书应用，只读同步约定的文件夹和多维表格；客户空间里的资料先走导出。</p></li>
-<li><p><b>每类来源的负责人。</b></p><p>交接表里“实际对接人”一列目前全空。建议每类来源指定一人，写进同步配置，缺口在项目档案页按人显示。</p></li>
+<li><p><b>每类来源的负责人。</b></p><p>交接表里“实际对接人”一列目前全空。建议每类来源指定一人，写进同步配置，缺口在资产总览的待核对里按人显示。</p></li>
 <li><p><b>Ontology 平台的位置。</b></p><p>建议先用 Google Cloud 原生的薄层。上下文服务的工具按 Ontology MCP 的形态设计，阶段 3 再评估由它承接业务对象层。</p></li>
 <li><p><b>前台。</b></p><p>建议以工作台内嵌对话为主，不受许可影响。Gemini Enterprise 恢复许可后作为第二入口。</p></li>
 </ol>
@@ -496,7 +874,7 @@ footer ul{padding-left:1.2em;margin:8px 0 0}
 <thead><tr><th>用途</th><th>选型</th><th>出处</th></tr></thead>
 <tbody>
 <tr><td><b>上下文服务</b></td><td>自建 Python 服务，部署在 Cloud Run，以 MCP 提供工具。查询类工具也可以用 MCP Toolbox 的配置来定义，它能把登录身份里的字段映射成查询参数。</td><td><a href="https://googleapis.github.io/genai-toolbox/resources/authservices">Toolbox 身份服务</a> · <a href="https://cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox">BigQuery 与 Toolbox</a></td></tr>
-<tr><td><b>调用记录</b></td><td>ADK 的 BigQuery Agent Analytics 插件，把工具调用等事件写进 agent_events 表。目前是预览功能。</td><td><a href="https://google.github.io/adk-docs/observability/bigquery-agent-analytics">ADK 文档</a> · <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BigQuery 文档</a></td></tr>
+<tr><td><b>调用记录</b></td><td>首版读 Agent Engine 的会话事件和 BigQuery 作业记录。阶段 0 再打开 ADK 的 BigQuery Agent Analytics 插件，把工具调用等事件写进 agent_events 表，目前是预览功能。</td><td><a href="https://google.github.io/adk-docs/observability/bigquery-agent-analytics">ADK 文档</a> · <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BigQuery 文档</a></td></tr>
 <tr><td><b>工作台对话</b></td><td>AG-UI 协议，用 ag_ui_adk 中间件把 ADK Agent 接到 CopilotKit 前端。</td><td><a href="https://adk.dev/integrations/ag-ui/">ADK 集成说明</a> · <a href="https://developers.googleblog.com/en/delight-users-by-combining-adk-agents-with-fancy-frontends-using-ag-ui/">Google 开发者博客</a></td></tr>
 <tr><td><b>原件抽取</b></td><td>BigQuery ObjectRef 加 AI.GENERATE，可处理 PDF 和视频。视频每次只处理前 2 分钟，长视频要分段。</td><td><a href="https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data">多模态数据</a> · <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate">AI.GENERATE</a></td></tr>
 <tr><td><b>客户隔离</b></td><td>BigQuery 行级访问策略、授权视图。</td><td><a href="https://cloud.google.com/bigquery/docs/row-level-security-intro">行级安全</a> · <a href="https://cloud.google.com/bigquery/docs/authorized-views">授权视图</a></td></tr>
@@ -514,7 +892,7 @@ footer ul{padding-left:1.2em;margin:8px 0 0}
 <tr><td>飞书应用需要管理员授权，客户的飞书空间可能不开放</td><td>先同步 Leap 自己的空间。客户空间的资料走导出，登记来源和时点。</td></tr>
 <tr><td>预览功能会变，比如调用记录插件和 Context Sets</td><td>只依赖 BigQuery 里的表结构。插件不可用时改用 ADK 回调自己写。</td></tr>
 <tr><td>视频理解对短镜头不准</td><td>按秒段抽取，关键镜头人工抽检画面帧；长视频分段处理。</td></tr>
-<tr><td>业务觉得补资料麻烦</td><td>只需放进约定的飞书文件夹。缺口按负责人显示在项目档案页，不再另发表格。</td></tr>
+<tr><td>业务觉得补资料麻烦</td><td>只需放进约定的飞书文件夹。缺口按负责人显示在资产总览的待核对里，不再另发表格。</td></tr>
 <tr><td>迁移期新旧表并存</td><td>兼容视图加新旧对账。旧表进入只读回退期，演练一次回退后再归档。</td></tr>
 </tbody>
 </table>
