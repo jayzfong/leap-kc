@@ -1,0 +1,321 @@
+{
+  "agent": "PR",
+  "session_date": "2026-12-03",
+  "verified_on": "2026-12-06",
+  "catalog_scope": "US / @bigquery / leap_pr / schema-join; 5 endpoints, all pages; checked at review time",
+  "description": "整轮回放的只读验收基线。标识按原值 UTF-8 编码取 SHA-256，保留大小写及百分号。可用获准会话独立计算，比对每轮及每条查询。",
+  "turns": [
+    {
+      "turn": "initial",
+      "event_count": 29,
+      "tool_call_count": 13,
+      "catalog_tool_call_count": 0,
+      "explicitly_selected_entry_link_ids": [],
+      "invocation_id_sha256": "7a79ff454c005170ea93c5fbc9ca84760b82cc4948600c8717e369e27551a8e9",
+      "sql_calls": [
+        {
+          "ordinal": 1,
+          "tables": [
+            "leap_common.clients"
+          ],
+          "joins": [],
+          "cache_hit": true,
+          "tool_call_id_sha256": "04a8b2c38c93b928f7fee59a4b2930d0ad365d0969e8d531647d0c284f8f3f38",
+          "query_id_sha256": "543812395c30a4851022c2ae8bd417e993e758da986263e07f2350a8b312b652"
+        },
+        {
+          "ordinal": 2,
+          "tables": [
+            "leap_common.products"
+          ],
+          "joins": [],
+          "cache_hit": false,
+          "tool_call_id_sha256": "5b2f3cb584c2c805de00256298ac75a2b2ac7c6439d481a1f57e4bb0d3d3e217",
+          "query_id_sha256": "ccd53e39dd16bc3fea2ff00b15405d01eb59586cddc4926c7bb33325947cc071"
+        },
+        {
+          "ordinal": 3,
+          "tables": [
+            "leap_pr.media",
+            "leap_pr.media_observations"
+          ],
+          "joins": [
+            {
+              "tables": [
+                "leap_pr.media",
+                "leap_pr.media_observations"
+              ],
+              "equal_fields": [
+                "client_id",
+                "media_id"
+              ]
+            }
+          ],
+          "cache_hit": false,
+          "tool_call_id_sha256": "8e9fb8c4795495a1bdff6fae544efb239045c3a4f6b855c0ad7a6dc0008d79a6",
+          "query_id_sha256": "4198e728626437718c5950d2d1450af3b2b4734acd510056adeef988d765e0ec"
+        },
+        {
+          "ordinal": 4,
+          "tables": [
+            "leap_pr.media",
+            "leap_pr.media_observations"
+          ],
+          "joins": [
+            {
+              "tables": [
+                "leap_pr.media",
+                "leap_pr.media_observations"
+              ],
+              "equal_fields": [
+                "client_id",
+                "media_id"
+              ]
+            }
+          ],
+          "cache_hit": false,
+          "tool_call_id_sha256": "3b020b80950b1a46abe1d64ce5f2cd3530231f454d3e187498ae7d803e1aa098",
+          "query_id_sha256": "9d0aa1096305ade5a11f50e50448513d40ea0d1b349a646733c999f656373ceb"
+        },
+        {
+          "ordinal": 5,
+          "tables": [
+            "leap_pr.editorial_items",
+            "leap_pr.media"
+          ],
+          "joins": [
+            {
+              "tables": [
+                "leap_pr.editorial_items",
+                "leap_pr.media"
+              ],
+              "equal_fields": [
+                "client_id",
+                "media_id"
+              ]
+            }
+          ],
+          "cache_hit": false,
+          "tool_call_id_sha256": "a158827418e21609e762954a0c2c54d32d1d3e55321a107b15b496143275d684",
+          "query_id_sha256": "2d62a0548086f551f54b64ad78370b562ed08fba77f77a8053614efb9aab65e1"
+        },
+        {
+          "ordinal": 6,
+          "tables": [
+            "leap_pr.media",
+            "leap_pr.media_observations"
+          ],
+          "joins": [
+            {
+              "tables": [
+                "leap_pr.media",
+                "leap_pr.media_observations"
+              ],
+              "equal_fields": [
+                "client_id",
+                "media_id"
+              ]
+            }
+          ],
+          "cache_hit": false,
+          "tool_call_id_sha256": "4bbec35d8dbaf6e358865513093ee3d2e1829f6d43481ce086298c5aca92696c",
+          "query_id_sha256": "691e21743cce3025b28efae41ab05521f4185ec910b7801aeddcdaf65f96fb36"
+        },
+        {
+          "ordinal": 7,
+          "tables": [
+            "leap_pr.media_observations"
+          ],
+          "joins": [],
+          "cache_hit": false,
+          "tool_call_id_sha256": "0dddcd9c0ebfc6ccd271b135930fe073a425b1a72e86e8cd6a5ddfba5656dfdb",
+          "query_id_sha256": "8e734080fa3ec6141d8f08d764e07fff3da363b615ac910f2a8c7fac80716d04"
+        },
+        {
+          "ordinal": 8,
+          "tables": [
+            "leap_pr.publication_observations",
+            "leap_pr.publications"
+          ],
+          "joins": [
+            {
+              "tables": [
+                "leap_pr.publication_observations",
+                "leap_pr.publications"
+              ],
+              "equal_fields": [
+                "client_id",
+                "publication_id"
+              ]
+            }
+          ],
+          "cache_hit": false,
+          "tool_call_id_sha256": "1b3deb1c35eb2029cbb392809941e32907270cdabd18681713fa868a8cc3582a",
+          "query_id_sha256": "66a40c1d569a8781bf73e93261e1d6c97e2499c205fcfb58695e69b4e5878cd2"
+        },
+        {
+          "ordinal": 9,
+          "tables": [
+            "leap_pr.media",
+            "leap_pr.media_observations"
+          ],
+          "joins": [
+            {
+              "tables": [
+                "leap_pr.media",
+                "leap_pr.media_observations"
+              ],
+              "equal_fields": [
+                "client_id",
+                "media_id"
+              ]
+            }
+          ],
+          "cache_hit": false,
+          "tool_call_id_sha256": "410255443a05acb7026b64fe3d567854db2fb968d0f3d3b7939dda1b41d36b9e",
+          "query_id_sha256": "f7420e6d441afcaa1e3d4976e9878aa92a736fdf0710b9589164c56629338722"
+        },
+        {
+          "ordinal": 10,
+          "tables": [
+            "leap_pr.voc_items"
+          ],
+          "joins": [],
+          "cache_hit": false,
+          "tool_call_id_sha256": "8950a74cdf1a5a10b240fafbcfed2d1ad442975f9cf58011e959553316f819b8",
+          "query_id_sha256": "18d0e460822d660a22254b11192be6808f912d63f8af16f5fc08b09f45679a7c"
+        },
+        {
+          "ordinal": 11,
+          "tables": [
+            "leap_common.products"
+          ],
+          "joins": [],
+          "cache_hit": false,
+          "tool_call_id_sha256": "5bf49c5d9e40a59cab829212d34ae1f594146d5946d6dda35f26cd448c9a83c0",
+          "query_id_sha256": "a92556fd211ed125b4360066bf5d79f0f5d14124fb42e0a02c8cb61cbb74e7f2"
+        },
+        {
+          "ordinal": 12,
+          "tables": [
+            "leap_raw.source_records"
+          ],
+          "joins": [],
+          "cache_hit": false,
+          "tool_call_id_sha256": "95a826d324705dacdeb865ed905eb7855235a09debe71221b1b000aa53dcc806",
+          "query_id_sha256": "63f70c9a1b4f913b2efc67dea7a6b2343373b397c20e1e839486b2fb7fdbe9c6"
+        },
+        {
+          "ordinal": 13,
+          "tables": [
+            "leap_pr.media"
+          ],
+          "joins": [],
+          "cache_hit": false,
+          "tool_call_id_sha256": "a2b099be1225791c07f44f1ee3cce1cedab03ce9d285cbe8a41b0f84d8307342",
+          "query_id_sha256": "36640ffe704c12b9eccfa934b9b1ff5851a9255e3e7d9d28757c2d6905449efe"
+        }
+      ]
+    },
+    {
+      "turn": "followup",
+      "event_count": 3,
+      "tool_call_count": 0,
+      "catalog_tool_call_count": 0,
+      "explicitly_selected_entry_link_ids": [],
+      "invocation_id_sha256": "b41527feadb2e71956192fea2215e81bedba69fcba9b9873a0c91912056af327",
+      "sql_calls": []
+    }
+  ],
+  "catalog_recheck": [
+    {
+      "tables": [
+        "leap_pr.editorial_items",
+        "leap_pr.media"
+      ],
+      "equal_fields": [
+        "client_id",
+        "media_id"
+      ],
+      "query_ordinals": [
+        5
+      ],
+      "catalog_match": "no_matching_link_in_checked_scope",
+      "matching_links": []
+    },
+    {
+      "tables": [
+        "leap_pr.media",
+        "leap_pr.media_observations"
+      ],
+      "equal_fields": [
+        "client_id",
+        "media_id"
+      ],
+      "query_ordinals": [
+        3,
+        4,
+        6,
+        9
+      ],
+      "catalog_match": "complete",
+      "matching_links": [
+        {
+          "entry_link_id": "sj-4a0c89bf88b29d759c28abe03c1e8c26ac64be47f9cc3e7ac36ff1f7cf2d",
+          "created_at": "2026-12-03T01:12:08.822915Z",
+          "inference_source": "QUERY_HISTORY"
+        }
+      ]
+    },
+    {
+      "tables": [
+        "leap_pr.publication_observations",
+        "leap_pr.publications"
+      ],
+      "equal_fields": [
+        "client_id",
+        "publication_id"
+      ],
+      "query_ordinals": [
+        8
+      ],
+      "catalog_match": "no_matching_link_in_checked_scope",
+      "matching_links": []
+    }
+  ],
+  "previous_turn_references": [
+    {
+      "source_table": "leap_common.products",
+      "source_queries": [
+        2,
+        11
+      ],
+      "match": "returned product_id equals reference in follow-up"
+    },
+    {
+      "source_table": "leap_raw.source_records",
+      "source_queries": [
+        12
+      ],
+      "match": "exact client_id and record_id in successful SQL with one result, equals reference in follow-up"
+    }
+  ],
+  "citation_examples": [
+    {
+      "label": "1",
+      "explicit_reference": "leap_pr.publication_observations.observation_id",
+      "source_queries": [
+        8
+      ],
+      "external_article_fetch_count": 0
+    },
+    {
+      "label": "2",
+      "explicit_reference": "leap_pr.media.media_id",
+      "tool_returned_label": 6,
+      "observation_identified_on_review": 7,
+      "same_label_observations": 2,
+      "external_policy_fetch_count": 0
+    }
+  ]
+}
