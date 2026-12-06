@@ -277,6 +277,8 @@ details.later summary:hover{color:var(--mag)}
 @media(max-width:1100px){.menus{grid-template-columns:repeat(2,minmax(0,1fr))}.gw{grid-template-columns:14em minmax(0,1fr)}.gw .drw{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
 @media(max-width:900px){.menus,.ov,.br,.gw,.cw{grid-template-columns:minmax(0,1fr)}.drw{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.app-flt,.subtabs .sch{margin-left:0}.spec{grid-template-columns:minmax(0,1fr);gap:2px}.spec dd{margin-bottom:10px}}
+.gcv.replay-gcv{min-width:0;max-width:590px}
+.query-key,.drw dd,.draft small{overflow-wrap:anywhere}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -287,8 +289,9 @@ details.later summary:hover{color:var(--mag)}
 <div class="top">
 <div>
 <h1>把 Leap 知识系统从“建库”转向“跑通业务回路”</h1>
-<p class="lede">六周里，库表、目录和三个 Agent 都搭起来了。但资料只进来过一次，Agent 的失分集中在取证和引用，审核与复盘的结果也回不到系统。建议暂停继续打磨表结构和术语，把力气放在三件事上：<b>资料持续回流</b>，<b>按任务组装带出处的上下文</b>，<b>把审核和复盘结果写回</b>。多客户规则、Video 九张表和六类资料框架都能沿用。</p>
-<p class="meta">依据 2026 年 10 月 26 日至 12 月 5 日的项目对话、leap-kc 仓库和补充附件　·　2026 年 12 月 5 日</p>
+<p class="lede">首版让运营看清项目有哪些资料，并能从 Agent 的回答查到它实际读取和引用了什么。沿用现有业务表，先交付四个只读入口。同期选一个项目试验交稿前的引用校验。后续再接入持续同步，把审核决定和复盘结论带入下一次任务。</p>
+<p class="note"><b>样例覆盖范围。</b> KOL、PR 的基线来自 10 月 28 日采集。Video 后续另有少量人工补录。下列数量均为核查当时的记录，项目负责人仍需按本次客户、项目、周期及约定用途核对资料清单，通过现有渠道补交。</p>
+<p class="meta">依据 2026 年 10 月 26 日至 12 月 5 日的项目对话、leap-kc 仓库和补充附件　·　2026 年 12 月 6 日修订</p>
 </div>
 <div class="figs" aria-label="现状的四个数字">
 <div><b>0 份</b><span>Momcozy 专属文件桶里的业务原件（11 月 30 日核查）</span></div>
@@ -298,7 +301,7 @@ details.later summary:hover{color:var(--mag)}
 </div>
 </div>
 <figure>
-<div class="fig panel" id="loop"><svg role="img" aria-label="一个项目的知识回路共九站。新方案要跑通全部九站；现在只有登记、组装上下文和 Agent 起草这一段在运行，并且依赖 10 月 28 日的快照。"></svg></div>
+<div class="fig panel" id="loop"><svg role="img" aria-label="项目从立项、登记与起草到审核、发布及复盘共有九步。样例覆盖 KOL、PR 历史快照和部分 Video 记录。"></svg></div>
 <p class="legend"><span><i class="h"></i>现在已有</span><span><i class="p"></i>只有一次性快照或部分</span><span><i></i>现在没有</span><span><i class="r"></i>新方案要跑通的路线</span><span><i class="w"></i>现在真正在跑的一段</span></p>
 </figure>
 </div>
@@ -320,8 +323,8 @@ details.later summary:hover{color:var(--mag)}
 <tr><td><b>同一对象记多遍</b></td><td>KOL、PR 各有一套 questions、monitoring_runs、query_results。PR 和 Video 各有 publications。观测分散在 5 张表里。</td><td>按业务线建库，而不是按业务对象建库。Agent 要在相似的表之间猜。</td></tr>
 <tr><td><b>取证和引用不稳</b></td><td>查询只取前 6 条，恰好全是空正文。把另一帖的留言 FBP00558 归给这条视频。漏写观测日期。写出“零手臂疲劳”这类无依据的表述。</td><td>Agent 自己写 SQL、自己挑证据，没有证据对象，也没有引用校验。</td></tr>
 <tr><td><b>补丁代替改进</b></td><td>最终版 KOL Agent 里有按问法写的正则分支，专门识别“排拍、寄样、样机”一类追问，正是 8 分复测那道题的题型。PR 测试 13 次查询，没有一次调用 Catalog。</td><td>没有封存题集和自动评测。修好一题、弄坏另一题时看不出来。</td></tr>
-<tr><td><b>隔离靠约定</b></td><td>行级访问策略 0 条。Video 原型先按推测指定客户，被只读工具拦下才询问。</td><td>客户范围由模型判断，而不是由登录身份决定。</td></tr>
-<tr><td><b>成果停在文档里</b></td><td>核验结论分散在几十份 HTML、DOCX、XLSX 里。云端配置手工完成。仓库里只有一份 docx。</td><td>规则和验收没有变成能重复运行的代码与检查。</td></tr>
+<tr><td><b>隔离靠约定</b></td><td>行级访问策略 0 条。Video 原型先按推测指定客户，被只读工具拦下才询问。</td><td>当时的工具未把登录人权限与本次任务的客户、项目及用途绑定。</td></tr>
+<tr><td><b>成果停在文档里</b></td><td>核验结论分散在几十份 HTML、DOCX、XLSX 里。云端配置手工完成。本 PR 的基准提交中有一份首版工作台 Word 方案。</td><td>规则和验收没有变成能重复运行的代码与检查。</td></tr>
 <tr><td><b>前台受阻</b></td><td>Gemini Enterprise 试用许可 11 月 19 日到期，11 月 30 日核查时仍未恢复。</td><td>业务入口押在单一前台上。</td></tr>
 </tbody>
 </table>
@@ -349,13 +352,13 @@ details.later summary:hover{color:var(--mag)}
 
 <rect class="bm" x="150" y="138" width="155" height="74" rx="6"/><text class="h" x="227.5" y="169" text-anchor="middle">六类资料组装</text><text class="s" x="227.5" y="190" text-anchor="middle">按任务一次给齐</text>
 <rect class="bm" x="315" y="138" width="155" height="74" rx="6"/><text class="h" x="392.5" y="169" text-anchor="middle">证据对象</text><text class="s" x="392.5" y="190" text-anchor="middle">稳定编号·锚点·时点</text>
-<rect class="bm" x="480" y="138" width="155" height="74" rx="6"/><text class="h" x="557.5" y="169" text-anchor="middle">引用校验</text><text class="s" x="557.5" y="190" text-anchor="middle">只认本次读到的</text>
+<rect class="bm" x="480" y="138" width="155" height="74" rx="6"/><text class="h" x="557.5" y="169" text-anchor="middle">引用校验</text><text class="s" x="557.5" y="190" text-anchor="middle">原文、版本与轮次</text>
 <rect class="bm" x="645" y="138" width="155" height="74" rx="6"/><text class="h" x="722.5" y="169" text-anchor="middle">写入建议</text><text class="s" x="722.5" y="190" text-anchor="middle">人确认后才入库</text>
 
 <rect class="bx" x="150" y="252" width="122" height="74" rx="6"/><text class="h" x="211" y="283" text-anchor="middle">主体</text><text class="s" x="211" y="304" text-anchor="middle">客户·品牌·产品</text>
 <rect class="bx" x="282" y="252" width="122" height="74" rx="6"/><text class="h" x="343" y="283" text-anchor="middle">内容</text><text class="s" x="343" y="304" text-anchor="middle">版本·审核</text>
 <rect class="bx" x="414" y="252" width="122" height="74" rx="6"/><text class="h" x="475" y="283" text-anchor="middle">渠道</text><text class="s" x="475" y="304" text-anchor="middle">合作方·发布·观测</text>
-<rect class="bx" x="546" y="252" width="122" height="74" rx="6"/><text class="h" x="607" y="283" text-anchor="middle">监测</text><text class="s" x="607" y="304" text-anchor="middle">以 Geoscope 为准</text>
+<rect class="bx" x="546" y="252" width="122" height="74" rx="6"/><text class="h" x="607" y="283" text-anchor="middle">监测</text><text class="s" x="607" y="304" text-anchor="middle">按题单与轮次对账</text>
 <rect class="bx" x="678" y="252" width="122" height="74" rx="6"/><text class="h" x="739" y="283" text-anchor="middle">复盘</text><text class="s" x="739" y="304" text-anchor="middle">决定·理由·回看</text>
 
 <rect class="bx" x="150" y="366" width="210" height="74" rx="6"/><text class="h" x="255" y="397" text-anchor="middle">客户桶原件</text><text class="s" x="255" y="418" text-anchor="middle">Cloud Storage，保留对象版本</text>
@@ -374,9 +377,9 @@ details.later summary:hover{color:var(--mag)}
 <line class="ar" x1="178" y1="138" x2="178" y2="101" marker-end="url(#ah)"/><text class="g" x="192" y="123">MCP 工具：上下文包、证据、写入建议</text>
 <path class="am" d="M800,61 H816 V289 H804" marker-end="url(#ahm)"/><text class="gm" x="796" y="237" text-anchor="end">审核结果、复盘决定写回</text>
 
-<rect class="bx" x="840" y="24" width="150" height="166" rx="6"/><text class="h" x="915" y="54" text-anchor="middle">观测与评测</text><text class="s" x="915" y="80" text-anchor="middle">agent_events 调用记录</text><text class="s" x="915" y="102" text-anchor="middle">证据四态</text><text class="s" x="915" y="124" text-anchor="middle">封存题集</text><text class="s" x="915" y="146" text-anchor="middle">每次改动自动跑</text>
-<rect class="bx" x="840" y="206" width="150" height="166" rx="6"/><text class="h" x="915" y="236" text-anchor="middle">身份与权限</text><text class="s" x="915" y="262" text-anchor="middle">登录身份决定客户范围</text><text class="s" x="915" y="284" text-anchor="middle">行级策略、授权视图</text><text class="s" x="915" y="306" text-anchor="middle">原件发短时签名链接</text><text class="s" x="915" y="328" text-anchor="middle">Agent 不直读全库</text>
-<rect class="bx" x="840" y="388" width="150" height="166" rx="6"/><text class="h" x="915" y="418" text-anchor="middle">Knowledge Catalog</text><text class="s" x="915" y="444" text-anchor="middle">术语与统计口径</text><text class="s" x="915" y="466" text-anchor="middle">字段维护人</text><text class="s" x="915" y="488" text-anchor="middle">数据质量扫描</text><text class="s" x="915" y="510" text-anchor="middle">生成工具说明</text>
+<rect class="bx" x="840" y="24" width="150" height="166" rx="6"/><text class="h" x="915" y="54" text-anchor="middle">观测与评测</text><text class="s" x="915" y="80" text-anchor="middle">会话事件与查询记录</text><text class="s" x="915" y="102" text-anchor="middle">证据四态</text><text class="s" x="915" y="124" text-anchor="middle">封存题集</text><text class="s" x="915" y="146" text-anchor="middle">每次改动自动跑</text>
+<rect class="bx" x="840" y="206" width="150" height="166" rx="6"/><text class="h" x="915" y="236" text-anchor="middle">身份与权限</text><text class="s" x="915" y="262" text-anchor="middle">登录人与任务共同限定</text><text class="s" x="915" y="284" text-anchor="middle">客户查询身份、授权视图</text><text class="s" x="915" y="306" text-anchor="middle">按许可读取指定版本</text><text class="s" x="915" y="328" text-anchor="middle">Agent 不直读全库</text>
+<rect class="bx" x="840" y="388" width="150" height="166" rx="6"/><text class="h" x="915" y="418" text-anchor="middle">Knowledge Catalog</text><text class="s" x="915" y="444" text-anchor="middle">术语与统计口径</text><text class="s" x="915" y="466" text-anchor="middle">字段维护人</text><text class="s" x="915" y="488" text-anchor="middle">数据质量扫描</text><text class="s" x="915" y="510" text-anchor="middle">已登记的表与字段关系</text>
 </svg>
 </div>
 <figcaption class="cap">左侧五层自下而上：业务照常工作的地方在最下面，用知识的人和 Agent 在最上面。品红部分是新增的：上下文与证据服务，以及把审核结果和复盘决定写回业务模型的回路。右侧三块贯穿各层。</figcaption>
@@ -385,9 +388,9 @@ details.later summary:hover{color:var(--mag)}
 <p><b>来源</b>业务继续在飞书、视频工作台、平台后台和 Geoscope 里工作，不为知识系统重复录入。</p>
 <p><b>原样落地</b>每次同步先原样保存，计算 SHA-256、记批次，沿用现有 leap_raw 的做法。PDF 按页、视频按秒段、评论按条切成可引用的片段。</p>
 <p><b>业务模型</b>用 Dataform 从原始层增量生成。导入沿用“预览、对比、发布、回读”四步，同一批重跑新增为 0。</p>
-<p><b>上下文与证据服务</b>新增的核心。按任务一次给齐六类资料，每条资料都是带稳定编号的证据对象。回答通过引用校验才能交出。</p>
-<p><b>使用</b>工作台和三个 Agent 共用同一层服务。Gemini Enterprise 恢复许可后作为第二入口。</p>
-<p><b>贯穿各层</b>Catalog 管术语和口径，并用来生成工具说明。权限在服务端执行。每次调用和每轮评测都写进 BigQuery。</p>
+<p><b>上下文与证据服务</b>按任务组装获准的六类证据，标明缺项、版本和出处。在试点中校验交付稿的事实与原话，记录运营接受或退改的原因。</p>
+<p><b>使用</b>工作台先提供四个只读入口。三个 Agent 可逐步接入上下文服务，后续按许可和业务需要选择对话入口。</p>
+<p><b>贯穿各层</b>保存执行与引用证据，按封存题集评测。登录人与任务共同限定范围，客户专属查询身份和文件版本授权按服务分别核查。Knowledge Catalog 提供术语、口径、维护人和已登记关系。</p>
 </div>
 </div></section>
 
@@ -408,83 +411,86 @@ details.later summary:hover{color:var(--mag)}
 </table>
 
 <h3>证据对象和回答句子</h3>
-<p>每条资料是一个证据对象。Agent 的回答拆成句子，每句标明类型并列出所用证据。下面用 #1456 已入库的观测举例。</p>
+<p>每条证据须能回到具体的行、文本片段或文件版本。以下用案例 #1456 的已存数值说明格式。占位符在实际交付时必须换成读取事件返回的稳定编号。案例编号、平台原帖编号和发布记录编号分别保存。</p>
 <div class="copyrow"><span class="note">示例格式，字段名在阶段 1 用真实样本审定</span><button type="button" data-copy="evjson">复制</button></div>
-<pre id="evjson">{
+<pre id="evjson">[
+{
   "evidence_id": "ev_c001_obs_1456_20261202_plays",
   "kind": "metric",
   "client_id": "c001",
-  "subject": {"type": "publication", "id": "1456", "platform": "facebook"},
+  "subject": {"type": "publication", "id": "&lt;实际发布记录编号&gt;", "case_ref": "1456", "platform": "facebook"},
   "metric": {"name_at_source": "播放次数", "value": 9645008, "mode": "cumulative"},
   "observed_at": "2026-12-02",
-  "source": {"table": "leap_video.performance_observations"},
+  "source": {"table": "leap_video.performance_observations", "row_key": {"client_id": "c001", "observation_id": "&lt;读取的观测编号&gt;"}},
   "label": "平台记录"
-}
-
+},
 {
   "sentence": "这条原帖 12 月 2 日累计播放 9,645,008 次。",
   "type": "事实",
   "evidence": ["ev_c001_obs_1456_20261202_plays"]
-}</pre>
-<p class="note" style="margin-top:10px">句子类型共五种：<span class="tag t-f">事实</span><span class="tag t-q">用户原话</span><span class="tag t-i">推断</span><span class="tag t-i">建议</span><span class="tag t-g">待补</span>。事实和用户原话必须带证据；推断和建议可以不带，但要写明依据的是哪几条事实。</p>
+}
+]</pre>
+<p class="note" style="margin-top:10px">句子分为事实、用户原话、推断、建议和待补。事实关联到可回读的记录。用户引语保留原文、父帖及引用位置，译文另标。团队选题保留提案身份。推断和建议列出所依据的事实。缺少支持的说法进入待核实清单，由运营决定是否采用。</p>
+<p>引用校验同时检查“能打开”和“能支持这句话”。数字核对指标、数值和时点，引语核对来源身份与原句。引用上轮资料时记录原读取轮次和本轮回答位置，并按当前客户、项目与用途重新授权。内容只能支持相邻话题时，交给运营核对，不自动标为通过。</p>
 
-<h3>12 月 2–3 日实测里的失分，新机制分别在哪一步拦住</h3>
+<h3>12 月 2–3 日复测问题与新增的引用校验用例</h3>
 <table class="stack">
-<thead><tr><th>实测中的问题</th><th>新机制</th></tr></thead>
+<thead><tr><th>问题或测试情境</th><th>新机制</th></tr></thead>
 <tbody>
 <tr><td>查询只取前 6 条，恰好全是空正文</td><td>检索工具按正文完整度和相关度排序，同时返回总条数和空正文条数，排序不交给 Agent 写的 SQL。</td></tr>
 <tr><td>把另一帖的留言 FBP00558 归给这条视频</td><td>引用校验检查证据所属原帖与句子所指原帖一致，不一致就退回重写。</td></tr>
+<tr><td>新增反例：将“返岗前，先练一次家庭交接”归为用户原话</td><td>评论 FBP00473 谈瓶喂与直接亲喂的差异。返岗交接是季度选题 P11。用同一个真实编号做错配测试，校验应指出来源类别和原文不符，保留两条独立出处。</td></tr>
 <tr><td>漏写观测日期，把总心情数和点赞数混用</td><td>指标证据必带指标原名、采集时间和统计方式，校验器检查含数字的句子是否带上。</td></tr>
 <tr><td>写出“零手臂疲劳”“剖宫产伤口零压力”</td><td>产品口径清单列出允许和禁用的表述，包括纪要中引用的美国消费品安全委员会关于哺乳枕只用于喂养的要求。事实句没有证据就不能交出。</td></tr>
-<tr><td>先猜客户，被工具拦下才询问</td><td>客户范围来自登录身份和任务，Agent 拿不到也改不了。</td></tr>
+<tr><td>先猜客户，被工具拦下才询问</td><td>同一人有多个可选客户且任务未绑定时，先请运营确认目标。后端绑定本次任务并据此选择查询身份。</td></tr>
 <tr><td>首问有一台样机，却提前按断货作决定</td><td>样机、库存、授权是第一类资料的必返项，带时点，不再靠正则识别追问。</td></tr>
 </tbody>
 </table>
 
 <h3>Agent 可用的工具</h3>
 <ul class="tight tools">
-<li><code>get_task_context(task_id)</code>　一次返回六类资料和缺口清单。</li>
-<li><code>search_evidence(query, kinds, product, market)</code>　按完整度和相关度排序，同时返回总条数和空正文条数。</li>
-<li><code>read_source(evidence_id 或 文件版本＋页码或秒段)</code>　读原文或画面描述，读取动作会被记录。</li>
-<li><code>get_metric_series(publication_id, metric)</code>　返回同一原帖的观测序列，带窗口和口径。</li>
-<li><code>find_comparable(task_id)</code>　返回可比的原帖、稿件和样片，并说明可比在哪里。</li>
-<li><code>propose_record(kind, payload)</code>　Agent 只能提交写入建议，人在工作台确认后才入库。</li>
-<li><code>run_readonly_sql(sql)</code>　只开放给分析角色，只能查授权视图。</li>
+<li><code>get_task_context(task_id)</code>：一次返回六类资料和缺口清单。</li>
+<li><code>search_evidence(query, kinds, product, market)</code>：按完整度和相关度排序，同时返回总条数和空正文条数。</li>
+<li><code>read_source(evidence_id 或 文件版本＋页码或秒段)</code>：读原文或画面描述，读取动作会被记录。</li>
+<li><code>get_metric_series(publication_id, metric)</code>：返回同一原帖的观测序列，带窗口和口径。</li>
+<li><code>find_comparable(task_id)</code>：返回可比的原帖、稿件和样片，并说明可比在哪里。</li>
+<li><code>propose_record(kind, payload)</code>：后续写入阶段使用。先登记提案，由另一名获授权的业务人员审核，再由写入服务执行并回读结果。</li>
+<li><code>run_readonly_sql(sql)</code>：后续仅供获准的分析角色。自定义 SQL 只能访问已由数据层限定客户、项目和用途的视图。首版运营查询采用预设参数模板。</li>
 </ul>
-<p class="note">工具形态与 Ontology 平台 MCP 的 searchObjects、getObjectDetail、getObjectHistory、proposeAction 对齐。以后如果换成 Ontology 做底座，Agent 不用重写。</p>
+<p class="note">后续提案的发起、审批和执行分别留痕，发起人不能自批。工具契约可与 Ontology 的 searchObjects、getObjectDetail、getObjectHistory、proposeAction 对照。后续如更换底层实现，须验证参数、权限、版本、审批和错误状态的兼容性。</p>
 </div></section>
 
 <section class="band" id="model"><div class="in">
 <h2>统一业务模型：同一类东西只建一次，业务线作为属性</h2>
-<p>不推倒重来。新模型用 Dataform 建在新数据集里，旧表名保留为兼容视图，现有 Agent 和报表照常可用。上下文服务先在现有表上运行，模型收敛不挡试点。</p>
+<p>首版直接读取现有 <code>leap_*</code> 表。后续在新数据集用 Dataform 试建统一模型，保留来源业务、原始编号和原表粒度。媒体刊登页和渠道发布事件分别保留，两者仅在有出处时关联。业务方确认映射后再切换。</p>
 <table class="stack">
 <thead><tr><th>新的对象</th><th>现在分散在</th><th>做法</th></tr></thead>
 <tbody>
 <tr><td><b>合作方</b></td><td>leap_kol.creators、leap_pr.media</td><td>共用字段放主表，达人和媒体各自的字段放扩展表。</td></tr>
-<tr><td><b>发布</b></td><td>leap_kol.videos、leap_pr.publications、leap_video.publications</td><td>一行是一个网址的一次发布，用业务线区分 KOL、PR、Video 和自有账号。</td></tr>
+<tr><td><b>发布</b></td><td>leap_kol.videos、leap_pr.publications、leap_video.publications</td><td>以客户编号和稳定发布编号定位一次渠道发布，映射到来源业务和来源编号。保留账号、成片版本、排期、状态及原始网址。待发布或发布失败时网址可空，同一成片在不同账号发布分别登记。</td></tr>
 <tr><td><b>观测</b></td><td>KOL 两张、PR 两张、Video 一张观测表</td><td>统一记录观测对象、指标原名、统计窗口、采集时间和来源。</td></tr>
-<tr><td><b>内容版本与审核</b></td><td>leap_kol.script_frameworks、leap_pr.editorial_items、leap_video 的 script_versions、video_versions、content_approvals</td><td>Brief、脚本、稿件、成片都是内容版本，审核单独成表。</td></tr>
-<tr><td><b>监测</b></td><td>KOL、PR 各一套 questions、monitoring_runs、query_results，以及 retrieval_evidence、asset_citation_checks</td><td>以 Geoscope 为准，Leap 只读同步，三条业务共用。</td></tr>
-<tr><td><b>用户原话</b></td><td>leap_pr.voc_items、各平台评论</td><td>保留原文、原帖编号和使用许可。</td></tr>
+<tr><td><b>内容版本与审核</b></td><td>leap_kol.script_frameworks、leap_pr.editorial_items、leap_video 的 script_versions、video_versions、content_approvals</td><td>PR 稿件任务先保留任务编号和排期。有实际稿件、脚本或成片时再关联对应版本。审核指向当时审过的具体版本。</td></tr>
+<tr><td><b>监测</b></td><td>KOL、PR 各一套 questions、monitoring_runs、query_results，以及 retrieval_evidence、asset_citation_checks</td><td>Geoscope 是候选主来源。按客户、题单版本、轮次和目标核对覆盖后再切换。提示词沿用各自用途，分别保留网址命中、稿件关联和有回答原文支持的 AI 引用。</td></tr>
+<tr><td><b>用户反馈与团队选题</b></td><td>leap_pr.voc_items、各平台评论</td><td>分别保留原文、来源身份与使用许可，用来源记录关联选题和反馈。团队拟定的问题或标题标为选题。</td></tr>
 <tr><td><b>复盘与决定</b></td><td>leap_video.reviews、creative_tests</td><td>记决定、理由、适用条件和回看时间，供下次立项带回。</td></tr>
-<tr><td><b>资料与许可</b></td><td>多客户方案规划的 file_assets、file_links、reuse_grants，尚未建</td><td>阶段 1 建，片段表挂在文件版本下面。</td></tr>
+<tr><td><b>资料与许可</b></td><td>多客户方案规划的 file_assets、file_links、reuse_grants</td><td>首版先用获准清单与文件版本验收。进入持续同步试点后，再根据真实原件确定是否建表及片段如何关联到文件版本。</td></tr>
 </tbody>
 </table>
+<p><b>迁移与回退。</b> 旧名改为 BigQuery 逻辑视图后只能读取。先盘点向旧表追加、更新及补跑的任务，保存可恢复的旧版本，在受控批次把写入目标切到新表。核对客户、业务键、状态、空值、原始网址和来源行，再重跑确认无重复。待发布、失败、已发布各验一条。验收通过并确认旧表已无写入后再切换旧名。在此之前保留旧表。若切换失败，暂停新写入，核对切换后增量并恢复原写入路径，避免丢失已接收的批次。<a href="https://docs.cloud.google.com/bigquery/docs/views-intro#logical_view_limitations">BigQuery 逻辑视图限制</a></p>
 </div></section>
 
 <section class="band" id="security"><div class="in two">
 <div class="col">
-<h2>客户隔离：三道闸都放在服务端</h2>
+<h2>客户、项目与用途的访问控制</h2>
 <ol class="tight">
-<li><b>身份决定范围。</b>用户用公司账号登录，服务端按权限表查出可访问的客户、项目和用途，注入每一次查询。Agent 看不到这个范围，也改不了。</li>
-<li><b>数据层兜底。</b>BigQuery 按 client_id 加行级访问策略，或按客户建授权视图。收回 Agent 服务账号对全项目的直读权限。</li>
-<li><b>原件单独把关。</b>客户原件放各自的桶。服务端核对许可的用途和有效期后，才发短时签名链接。</li>
+<li><b>将登录人绑定到当前任务。</b> 后端用登录人的授权范围与当前任务的客户、项目和用途取交集。管理 A、B 两家的运营在 A 项目内只取 A 及获准共用资料。工具参数、深链接和上轮对话均通过同一个检查。归属不明的记录保留待核状态，明细仅由获授权人员复核。</li>
+<li><b>限定 BigQuery 的运行身份。</b> 试点建议每个客户使用独立查询服务账号，只允许访问固定该客户的授权视图。账号有运行查询所需权限，查询身份无底表直读权限，授权视图获准访问底表。后端按已核实的任务选择客户账号。首版只运行预设查询，项目与用途由服务端绑定。缺少可信项目映射的明细限获授权的人员复核。客户条件同时写入查询便于审计。既有 Agent 接入前单独核实并收窄历史直读权限。若改用行级策略，须以实际执行查询的身份重复验收。</li>
+<li><b>逐项授权原件、日志与缓存。</b> 默认通过鉴权后端按桶、对象名和 generation 预览指定版本。会话、查询明细及全表统计分别授权。缓存键包含身份授权范围、客户、项目和用途，命中时重验当前权限。公司共用资料按适用客户、用途与有效期开放。</li>
 </ol>
 </div>
 <div class="col">
-<h3 style="margin-top:6px">怎样算过关</h3>
-<p>改客户编号、绕过 Agent 直接调工具、伪造参数，三种方式都读不到其他客户的记录。这三条写成自动测试，每次发布前跑。</p>
-<p>多客户方案里“用客户 A 和 B 的真实运行身份验证”的要求保持不变，只是从一次性验收变成每次发布都跑。</p>
+<h3 style="margin-top:6px">客户隔离的验收场景</h3>
+<p>分别以仅有 A 权限、仅有 B 权限、兼管 A/B 的运营身份测试。先在 B 项目打开一份原件和一轮回放，再切到 A，验证列表、查询、旧链接、缓存和上轮引用均按 A 的范围处理。另验同客户不同项目、只许内部参考的素材和授权到期。测试由后端发起，核对 BigQuery 实际执行身份，并确认 A 的查询账号无法读取 B 的视图或底表。<a href="https://docs.cloud.google.com/bigquery/docs/authorized-views">Google Cloud 授权视图</a></p>
 </div>
 </div></section>
 
@@ -508,12 +514,13 @@ details.later summary:hover{color:var(--mag)}
 </ul>
 </div>
 </div>
-<p style="margin-top:18px">规则只有一条：不写针对单题的正则，任何改动在封存集上不能降分。结果写进 BigQuery，在工作台 Agent 调用记录的评测页签里看趋势。</p>
+<p style="margin-top:18px">首个试点选一份需要跨业务资料的真实简报或分镜。交稿前用 FBP00473 与 P11 的错配做反例，同时保留正确引语和团队选题作为正例。记录误拦、漏拦、业务评分和退稿原因，交付物按原盲评量表达到 8/10 且无关键错误才交接。一次通过仅证明这个案例。</p>
+<p>评估 Knowledge Catalog 的增益时，固定客户、任务、Agent 版本、业务数据快照、工具和评分人，切换目录术语与关系是否可用，打乱两份稿件供运营盲评。另测加入同客户 KOL、PR 或 Video 资料后哪一句或哪个业务决定发生变化，并保留出处。检索与写作诊断、Catalog 增益和跨业务资料增益分别记分。</p>
 </div></section>
 
 <section class="band" id="workbench"><div class="in">
 <h2>工作台：首版做四个一级菜单</h2>
-<p>首版工作台设四个一级菜单：资产总览、资产浏览器、全局资产关系图、Agent 调用记录，全部只读。前三个回答公司有哪些资料、放在哪里、彼此有什么关系；Agent 调用记录回看 Agent 每一轮查了哪些表、读了哪些资料、引用了什么，并把它们画成和 Knowledge Catalog 一样带关系的知识图谱。补资料继续走现有渠道，交完回到工作台核对。后续阶段再加三个一级菜单，一共七个。</p>
+<p>首版工作台设资产总览、资产浏览器、全局资产关系图、Agent 调用记录四个只读入口。全局图展示 Catalog 已登记的关系，调用回放展示某次执行留下的证据。两图共用资产标识，运营可切换对照。补资料继续走现有渠道，交完回到工作台核对。后续三个菜单另行验收。</p>
 <ol class="menus">
 <li><h3><a href="#wb-1">资产总览</a><small>首页</small></h3><p class="q">有多少资料，最近进来了什么，还有哪些要核对</p><p>数字卡片、按业务的分布、待核对清单、最近新增、数据源状态</p></li>
 <li><h3><a href="#wb-2">资产浏览器</a></h3><p class="q">原件在哪，这张表记录什么，这条记录从哪来</p><p>两个二级页签：文件（桶、目录、文件）和数据表（数据集、表、字段），共用一个详情抽屉</p></li>
@@ -544,14 +551,14 @@ details.later summary:hover{color:var(--mag)}
 </tbody></table></div>
 <div><h5>待核对<small>点一项看清单</small></h5>
 <ul class="todo">
-<li><b>成片版本待关联</b><span>Video 原帖 #1456</span></li>
+<li><b>成片版本待关联</b><span>Video 案例 #1456 的原帖</span></li>
 <li><b>原件未归档</b><span>母片、签批、后台视频洞察</span></li>
 <li><b>超过 30 天没有新采集</b><span>KOL、PR，最近一次 10/28</span></li>
 <li><b>没有术语关联的表</b><span>Video 9 张</span></li>
 <li><b>目录关联指向旧数据集</b><span>18 条</span></li>
 </ul></div>
 </div>
-<div class="feed"><b>最近新增</b>　12/2　leap_video 补入原帖 #1456：发布 1 条、表现观测 4 条、镜头分析 1 版</div>
+<div class="feed"><b>最近新增</b>　12/2　leap_video 补入案例 #1456 的原帖：发布 1 条、表现观测 4 条、镜头分析 1 版</div>
 <div class="feed alt"><b>Agent 调用</b>　12/3　KOL 追问：6 次查询、5 张表<span class="go">去回放</span></div>
 <div class="srcs"><span>Cloud Storage 09:12</span><span>BigQuery 09:12</span><span>Knowledge Catalog 09:11</span><span>Agent 调用 09:10</span><span class="rf">刷新</span></div>
 </div>
@@ -583,7 +590,7 @@ details.later summary:hover{color:var(--mag)}
 <div>
 <h5><span class="mono">leap_video.publications</span><small>表 · 平台发布</small></h5>
 <p class="tdesc">一版成片在一个平台账号的一次发布。和 leap_pr.publications（媒体刊登页）不是同一张表。</p>
-<div class="kv"><span>c001 1 行</span><span>全表 1 行</span><span>更新 12/2</span><span>术语关联 0</span></div>
+<div class="kv"><span>c001 1 行</span><span>全表统计依权限显示</span><span>更新 12/2</span><span>术语关联 0</span></div>
 <table class="mini"><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody>
 <tr><td class="mono">client_id</td><td>STRING</td><td>客户编号</td></tr>
 <tr><td class="mono">publication_id</td><td>STRING</td><td>发布记录号</td></tr>
@@ -593,7 +600,7 @@ details.later summary:hover{color:var(--mag)}
 <div class="btns" style="margin-top:10px"><span>按记录号查</span><span>在关系图中打开</span></div>
 </div>
 <div class="drw">
-<h5>原帖 #1456</h5>
+<h5>案例 #1456 的原帖</h5>
 <dl><dt>账号</dt><dd>New mom Life · Facebook</dd><dt>上线</dt><dd>2026-09-22 14:45 UTC</dd><dt>出处</dt><dd>导入批次和来源行，可回原台账</dd></dl>
 <ul class="rel"><li>表现观测<b>4 条</b></li><li>镜头分析<b>1 版</b></li><li class="gap">成片版本<b>待关联</b></li></ul>
 <div class="btns"><span class="pri">打开原帖</span></div>
@@ -603,9 +610,9 @@ details.later summary:hover{color:var(--mag)}
 </figure>
 <p class="note" style="margin-top:8px">字段列表是示意，以 BigQuery 表结构为准。#1456 的账号、上线时间和关联条数取自 12 月 2 日的入库记录。</p>
 <dl class="spec">
-<dt>文件页签</dt><dd>桶 → 目录 → 文件。详情显示类型、大小、版本和更新时间。原件地址、文件版本和业务记录号都对得上，才显示“已关联业务记录”。打开原件前再核一次权限。</dd>
-<dt>数据表页签</dt><dd>数据集 → 表或视图 → 字段。表详情显示说明、本客户行数和全表行数（分开列）、最近更新，以及每个字段的类型、说明和关联术语。</dd>
-<dt>查记录</dt><dd>在表详情里按记录号查一条记录。后端只用预设的参数化查询，自动带上客户编号。记录详情列出导入批次和来源行，并沿已登记的关系列出相关记录，缺哪一环标哪一环。</dd>
+<dt>文件页签</dt><dd>桶 → 目录 → 文件。详情显示类型、大小、版本和更新时间。原件地址、文件版本和业务记录号都对得上，才显示“已关联业务记录”。打开原件前按本次客户、项目、用途和文件版本复核权限。</dd>
+<dt>数据表页签</dt><dd>数据集 → 表或视图 → 字段。表详情显示说明、当前授权范围的行数、最近更新，以及字段类型、说明和关联术语。具有相应统计权限时另列全表行数。</dd>
+<dt>查记录</dt><dd>在表详情里按记录号查一条记录。后端只用预设的参数化查询，自动带上客户编号。记录详情列出导入批次和来源行，并沿已登记的关系列出相关记录，缺哪一环标哪一环。例如案例 #1456 的原帖：表现观测 4 条、镜头分析 1 版，成片版本“待关联”。</dd>
 <dt>点击去向</dt><dd>表详情可以“在关系图中打开”。字段上的术语点开看定义。</dd>
 <dt>取数</dt><dd>Cloud Storage 按允许的桶和前缀分页列出文件，按版本读原件。BigQuery 读数据集、表和字段，业务记录只走参数化查询。</dd>
 <dt>边界</dt><dd>相似的文件名只用于搜索，不当作关联。</dd>
@@ -659,87 +666,70 @@ details.later summary:hover{color:var(--mag)}
 </dl>
 
 <h3 id="wb-4">Agent 调用记录<span class="h3s">一级菜单</span></h3>
-<p>按客户、Agent 和日期找到一次会话，回看每一轮查了哪些表、读了哪些资料、引用了什么。这一轮用到的表、资料和术语画成一张知识图谱，关系和 Knowledge Catalog 里登记的一致；点左边任一步，只高亮这一步用到的节点和连线。</p>
+<p>按客户、Agent 和日期找到会话，再选首问、追问或其中一次查询。「仅看本次」展示该步执行证据，「叠加全局」另以淡色显示当前用户可见的目录关系。回放区分查过的表、实际关联的字段、回答引用的资料。</p>
+<p><b>已核对的查询。</b> 2026 年 12 月 3 日北京时间 08:44:23，KOL Agent 在一次追问中成功查询下列三张表。作业历史与 SQL 核对一致，本次未命中缓存。两条关联的字段均与目录吻合。整轮共 6 次成功查询，涉及 5 张不同的表，未记录明确选用目录关系的事件。</p>
 <figure class="app" aria-label="Agent 调用记录线框">
 <div class="app-top"><b>Leap 知识资产工作台</b><div class="app-nav"><span>资产总览</span><span>资产浏览器</span><span>全局资产关系图</span><span class="on">Agent 调用记录</span></div><div class="app-flt"><span>客户 Momcozy（c001）</span><span>Agent KOL、PR</span><span>12 月</span></div></div>
 <div class="app-bd">
 <div class="cw">
 <div class="gside">
-<h5>会话<small>同步 09:10</small></h5>
+<h5>会话与轮次</h5>
 <ul class="turns">
-<li class="ses">KOL · 测试简报 1</li>
-<li>首问<small>查过 PR 刊登表，未引用</small></li>
-<li class="ses">KOL · 测试简报 2</li>
-<li class="on">首问<small>查过 PR 刊登表，引用 1 篇</small></li>
-<li class="ses">KOL · 12/3</li>
-<li>追问<small>6 次查询 · 5 张表</small></li>
-<li class="ses">PR</li>
-<li>追问<small class="st">本轮无新查询</small></li>
+<li class="ses">KOL · 12 月 3 日</li>
+<li class="on">追问<small>6 次成功查询，涉及 5 张表</small></li>
+<li class="ses">PR · 历史追问</li>
+<li>无新查询<small>该轮记录中有 0 次工具调用</small></li>
 </ul>
-<h5>这一轮的步骤</h5>
+<h5>选取查询<small>北京时间</small></h5>
 <ul class="qs">
-<li>查阅目录<small>术语：产品型号</small></li>
-<li>查询<small>合作 → 产品</small></li>
-<li class="on">查询<small>产品 → PR 刊登</small></li>
-<li>读取资料<small>报道原文</small></li>
+<li>08:42:15<small>产品、达人。可识别的等值关联为 0。</small></li>
+<li class="on">08:44:23<small>达人、视频及视频观测</small></li>
 </ul>
 </div>
 <div>
-<div class="seg"><span class="on">仅看本次</span><span>叠加全局</span></div>
-<div class="scroll"><svg class="gcv kg" viewBox="0 0 710 300" role="img" aria-label="测试简报 2 这一轮的知识图谱：术语产品型号关联到 leap_kol.collaborations；collaborations 连 leap_kol.creators 和 leap_common.products；products 经 leap_pr.publication_observations 连到 leap_pr.publications，再连到被引用的报道原文。选中的查询高亮了产品、刊登观测和刊登页三张表及两条连线。">
-<line class="et" x1="95" y1="60" x2="95" y2="127"/>
-<line class="e" x1="95" y1="173" x2="95" y2="240"/>
-<line class="e" x1="180" y1="150" x2="255" y2="150"/>
-<line class="es" x1="445" y1="150" x2="520" y2="150"/>
-<line class="es" x1="610" y1="173" x2="610" y2="240"/>
-<line class="ed" x1="520" y1="263" x2="445" y2="263"/>
-<rect class="nt" x="10" y="14" width="170" height="46" rx="23"/><text x="95" y="42" text-anchor="middle">术语 · 产品型号</text>
-<rect class="nd" x="10" y="127" width="170" height="46" rx="8"/><text class="ds" x="95" y="145" text-anchor="middle">leap_kol</text><text x="95" y="163" text-anchor="middle">collaborations</text>
-<rect class="nd" x="10" y="240" width="170" height="46" rx="8"/><text class="ds" x="95" y="258" text-anchor="middle">leap_kol</text><text x="95" y="276" text-anchor="middle">creators</text>
-<rect class="nh" x="255" y="127" width="190" height="46" rx="8"/><text class="ds" x="350" y="145" text-anchor="middle">leap_common</text><text x="350" y="163" text-anchor="middle" font-weight="700">products</text>
-<rect class="nh" x="520" y="127" width="180" height="46" rx="8"/><text class="ds" x="610" y="145" text-anchor="middle">leap_pr</text><text x="610" y="163" text-anchor="middle" font-weight="700">publication_observations</text>
-<rect class="nh" x="520" y="240" width="180" height="46" rx="8"/><text class="ds" x="610" y="258" text-anchor="middle">leap_pr</text><text x="610" y="276" text-anchor="middle" font-weight="700">publications</text>
-<path class="nm" d="M255 240H429L445 256V286H255Z"/><path class="nm" d="M429 240V256H445"/><text class="ds" x="350" y="258" text-anchor="middle">资料 · 刊登页</text><text x="350" y="276" text-anchor="middle">报道原文</text>
-<circle class="bdg" cx="255" cy="240" r="10"/><text class="bdt" x="255" y="244" text-anchor="middle">1</text>
-<text class="lb2" x="103" y="98">product_id</text>
-<text class="lb2" x="103" y="211">creator_id</text>
-<text class="lb2" x="217" y="142" text-anchor="middle">product_id</text>
-<text class="lb2 lbs" x="482" y="142" text-anchor="middle">product_id</text>
-<text class="lb2 lbs" x="602" y="211" text-anchor="end">publication_id</text>
-<text class="lb2" x="482" y="255" text-anchor="middle">原文链接</text>
-</svg></div>
-<ul class="lg lg-row"><li><i></i>目录登记的关系</li><li><i class="s"></i>这一步用到的关联</li><li><i class="t"></i>术语关联</li><li><i class="lk"></i>资料关联</li></ul>
-<div class="ans"><span class="ab">回答原句</span><span>“……［产品名］曾被媒体报道……”</span><span class="cite">［1］报道原文 · 回答中明确引用</span></div>
+<div class="seg"><span class="on">仅看本次查询</span><span>叠加全局目录</span></div>
+<svg class="gcv replay-gcv" viewBox="0 0 520 218" role="img" aria-labelledby="replay-graph-title replay-graph-desc">
+<title id="replay-graph-title">KOL 追问中 08:44:23 这一次查询</title>
+<desc id="replay-graph-desc">达人与视频按客户编号、达人编号关联。视频与视频观测按客户编号、视频编号关联。两条连线均来自成功执行的 SQL，完整字段组合与目录登记吻合。</desc>
+<line class="es" x1="167" y1="53" x2="326" y2="53"/>
+<line class="es" x1="415" y1="78" x2="415" y2="151"/>
+<text class="lb2 lbs" x="246" y="33" text-anchor="middle">client_id + creator_id</text>
+<text class="lb2 lbs" x="399" y="119" text-anchor="end">client_id + video_id</text>
+<rect class="nh" x="8" y="28" width="159" height="50" rx="8"/><text class="ds" x="88" y="47" text-anchor="middle">leap_kol</text><text x="88" y="66" text-anchor="middle" font-weight="700">creators</text>
+<rect class="nh" x="326" y="28" width="178" height="50" rx="8"/><text class="ds" x="415" y="47" text-anchor="middle">leap_kol</text><text x="415" y="66" text-anchor="middle" font-weight="700">videos</text>
+<rect class="nh" x="326" y="151" width="178" height="50" rx="8"/><text class="ds" x="415" y="170" text-anchor="middle">leap_kol</text><text x="415" y="189" text-anchor="middle" font-weight="700">video_observations</text>
+</svg>
+<ul class="lg lg-row"><li><i class="s"></i>本次 SQL 实际关联</li></ul>
+<div class="ans"><span class="ab">回答中的引用</span><span>需另从回答原句定位资料。此图只呈现选中查询的执行证据。</span></div>
 </div>
 <div class="drw">
-<h5>查询：产品 → PR 刊登</h5>
-<dl><dt>状态</dt><dd>成功，作业记录已核实</dd><dt>表</dt><dd>3 张，跨 leap_common 和 leap_pr</dd><dt>连线</dt><dd>2 条，与目录吻合</dd><dt>采用</dt><dd>0 条，事件里没记关系编号</dd></dl>
-<div class="pairs"><span>产品 ↔ 刊登观测</span><code>client_id、product_id</code><span>刊登观测 ↔ 刊登页</span><code>client_id、publication_id</code></div>
-<div class="btns"><span>看 SQL</span><span>在全局关系图中打开</span></div>
+<h5>所选查询的证据</h5>
+<dl><dt>状态</dt><dd>执行成功，作业历史已核对，未命中缓存。</dd><dt>范围</dt><dd>3 张表，2 条关联，4 对字段。</dd><dt>目录</dt><dd>2 条与已登记的完整字段组合吻合。</dd><dt>采用</dt><dd>本轮未记录明确选用的关系编号。</dd></dl>
+<div class="pairs"><span>creators ↔ videos</span><code>client_id ↔ client_id</code><code>creator_id ↔ creator_id</code><span>videos ↔ video_observations</span><code>client_id ↔ client_id</code><code>video_id ↔ video_id</code></div>
 </div>
 </div>
 </div>
 </figure>
-<p class="note" style="margin-top:8px">会话列表里的事实取自 12 月 4 日保存的《Agent 逐轮读表与连线核对》：两份 KOL 测试简报都查过 PR 刊登表，只有第二份在产品名旁引用了具体报道；12 月 3 日那次 KOL 追问共 6 次成功查询、涉及 5 张表；那次 PR 追问没有调用工具。图上的步骤、术语、其余表和字段是示意。</p>
+<p class="note query-key" style="margin-top:8px">本次查询编号为 <code>8_DqmblA8YmojZOesFT4ZoG_wV7h%1a2395c0c6f</code>。同一追问中，08:42:15 的查询涉及产品表和达人表，可直接识别的等值关联为 0。两张表同时出现可以只有节点。两份 KOL 简报查阅 PR 刊登表、其中一份明确引用报道，是另一组用例，单独验收。</p>
 <dl class="spec">
-<dt>找到一次调用</dt><dd>按客户、Agent 和日期筛选会话。首问和每次追问各占一行；没有调用工具的轮次也保留，标“本轮无新查询”。</dd>
-<dt>知识图谱</dt><dd>这一轮查过的表、读过的资料、查阅过的术语都是节点，画法和全局资产关系图相同：表之间画目录登记的关系，术语连到它关联的字段，资料连到登记了它的业务记录。“仅看本次”只画这一轮用到的，“叠加全局”把目录里的其他资产淡化显示。</dd>
+<dt>找到一次调用</dt><dd>用会话编号和 invocationId 确定轮次。首问和每次追问各一行。只有确定日志完整且无新查询时才显示「本轮无新查询」。</dd>
+<dt>知识图谱</dt><dd>表节点对应成功查询实际涉及的表，目录查阅标在目录条目上，读取资料标在具体版本或记录上。叠加的目录关系和本次执行连线有独立图例。</dd>
 <dt>逐步回看</dt><dd>左边按顺序列出查阅目录、查询、读取资料等步骤。点一步，只高亮这一步用到的节点和连线，右边显示这一步的详情。</dd>
-<dt>连线的依据</dt><dd>查询的连线取自成功执行的 SQL 里能识别的关联条件，表名用作业记录核对。字段和目录规则相符，标“与目录吻合”；SQL 用了而目录没登记，标“未登记关系”，同时进资产总览的待核对；工具事件明确记下了选用的关系编号，才标“本轮采用”。</dd>
-<dt>引用</dt><dd>成功读取过的表和资料标“本轮查过”。回答原句里有能定位的引用标记、链接或记录号，才标“回答中明确引用”，图上对应节点带上引用序号。点引用可以对照回答原句和资料出处。</dd>
-<dt>异常状态</dt><dd>日志不全标“记录待核实”，命中缓存标“使用缓存结果”，失败的查询保留失败状态。原始日志和 SQL 详情按权限查看。</dd>
+<dt>连线的依据</dt><dd>实际连线来自该次成功 SQL 中能识别的关联条件，保留查询编号和两端字段。完整字段组合匹配已登记规则，标「与目录吻合」。查询成功且目录核对完整但未登记，仍画实线并标「未登记关系」。目录访问不完整或条件无法解析，标「待核实」。只有工具事件明确记录选用的关系编号才标「本轮采用」。</dd>
+<dt>引用</dt><dd>成功读取标「本轮查过」。回答原句有可定位的链接、记录号或引用标记，单独标「回答中明确引用」。追问沿用旧资料时，显示「引用上一轮资料」，保留原读取和本次引用两个轮次。重新核验归属及使用权限后才开放来源。</dd>
+<dt>异常状态</dt><dd>查询失败保留失败状态。缓存命中时注明表名取自可核实的 SQL 或其他执行证据。日志缺失、解析失败或无权核对目录都标明原因。SQL 与原始事件明细单独鉴权。</dd>
 <dt>取数</dt><dd>Agent Engine 的会话和事件接口，按 invocationId 分轮；BigQuery 的作业记录，只有查询编号时查区域执行历史；Knowledge Catalog 的条目关系和术语关联；Cloud Storage 的资料版本。按事件时间增量同步，中断后从上次成功的位置补读，按稳定标识去重。</dd>
-<dt>首版范围</dt><dd>先接 KOL、PR 两个 Agent。Video 能读到同类事件、通过同样的验收后再接。阶段 1 再加证据对象、引用校验和“评测”页签。</dd>
+<dt>首版范围</dt><dd>先接 KOL、PR 两个 Agent。Video 能读到同类事件、通过同样的验收后再接。证据校验先在单项目试点，评测页签按试点结果另行发布。</dd>
 </dl>
 
 <h3>四个菜单共用的规则</h3>
 <ul class="tight rules">
-<li><b>筛选跟着走。</b>顶部的客户和业务筛选四个菜单共用，切换菜单时保留。客户下拉只列当前用户有权看的客户。</li>
-<li><b>一个详情抽屉。</b>文件、表、字段、术语和记录用同一个抽屉，抽屉里能跳到其他菜单。</li>
-<li><b>同一套图谱。</b>全局资产关系图和 Agent 调用记录用同一个图谱组件：节点分表、资料、术语三类，连线分表间关系、术语关联、资料关联，和 Knowledge Catalog 里登记的一致。</li>
-<li><b>权限在后端核。</b>先核客户、项目和用途，再读资产、会话和执行日志。共享表按 client_id 过滤，全表行数单列。直达链接同样校验，图谱只返回有权看的节点和连线。</li>
-<li><b>刷新看得见。</b>进入页面按需读取，可以手动刷新。每个数据源分别显示最近一次成功读取的时间；读不到时标明影响范围，用了缓存就注明缓存时间。</li>
-<li><b>状态词统一。</b>已关联、待关联、待核对、未登记关系、来源待核实、权限受限、本轮无新查询、记录待核实，四个菜单用同一套说法。</li>
+<li><b>筛选跟着走。</b> 顶部的客户和业务筛选四个菜单共用，切换菜单时保留。客户下拉只列当前用户有权看的客户。</li>
+<li><b>一个详情抽屉。</b> 文件、表、字段、术语和记录用同一个抽屉，抽屉里能跳到其他菜单。</li>
+<li><b>图中标明依据。</b> 两图共用资产标识和界面组件。全局图的表间关系取自目录，回放的执行连线取自成功 SQL。叠加时保留图例、查询编号和关系编号各自的含义。</li>
+<li><b>权限由后端核验。</b> 客户、项目与用途适用于列表、详情、图谱、回放、缓存及深链接。全表统计和原始日志分别授权，用户仅看到当前范围内的结果。</li>
+<li><b>刷新看得见。</b> 进入页面按需读取，可以手动刷新。每个数据源分别显示最近一次成功读取的时间；读不到时标明影响范围，用了缓存就注明缓存时间。</li>
+<li><b>状态词统一。</b> 已关联、待关联、待核对、未登记关系、来源待核实、权限受限、本轮无新查询、记录待核实，四个菜单用同一套说法。</li>
 </ul>
 
 <h3>首版验收</h3>
@@ -748,24 +738,24 @@ details.later summary:hover{color:var(--mag)}
 <tbody>
 <tr><td><b>文件可回查</b></td><td>资产浏览器 · 文件</td><td>通过现有渠道归档一份获准文件，能找到它的客户、版本和更新时间，有权限的人能打开这个版本。</td></tr>
 <tr><td><b>记录能回到台账</b></td><td>资产浏览器 · 数据表</td><td>按 c001 找到一条发布或刊登记录，能按“客户编号＋来源记录号”回到原始台账。</td></tr>
-<tr><td><b>原帖能追到表现</b></td><td>资产总览 → 资产浏览器</td><td>从待核对进入原帖 #1456，能逐条打开 4 条表现观测和 1 版镜头分析；成片版本显示“待关联”。</td></tr>
+<tr><td><b>原帖能追到表现</b></td><td>资产总览 → 资产浏览器</td><td>从待核对进入案例 #1456 的原帖，能逐条打开 4 条表现观测和 1 版镜头分析；成片版本显示“待关联”。</td></tr>
 <tr><td><b>关联说得清</b></td><td>全局资产关系图</td><td>选一条已登记的关系，核对两端的表、字段和目录关系编号；未登记的表保留待核对状态。</td></tr>
-<tr><td><b>单次查询可回放</b></td><td>Agent 调用记录</td><td>选中 12 月 3 日的 KOL 追问，再选 08:44:23 的查询：图中突出 3 张表和 2 条连线，展开能核对 4 对字段和同一个查询编号。</td></tr>
-<tr><td><b>跨业务引用可追溯</b></td><td>Agent 调用记录</td><td>两份 KOL 测试简报都查过 PR 刊登表，只有第二份在产品名旁引用了具体报道：两轮都标“本轮查过”，只有第二份标“回答中明确引用”，能从原句打开那篇报道。</td></tr>
-<tr><td><b>图谱和目录一致</b></td><td>Agent 调用记录</td><td>调用图谱里每条表间连线都能在 Knowledge Catalog 找到对应关系；SQL 用了而目录没登记的关联标“未登记关系”，同时出现在资产总览的待核对里。</td></tr>
-<tr><td><b>新轮次可核对</b></td><td>Agent 调用记录</td><td>新提一个问题，刷新后能看到，重复同步只保留一份；那次 PR 追问显示 0 次工具调用；缺日志和失败的另列。Gemini Enterprise 许可恢复前，新问题通过 Agent Engine 的接口发起。</td></tr>
-<tr><td><b>权限和刷新有效</b></td><td>四个菜单</td><td>换不同客户的权限，测试列表、直达链接、关系图和会话；模拟一次读取失败，核对状态和最近同步时间。</td></tr>
+<tr><td><b>单次查询可回放</b></td><td>Agent 调用记录</td><td>选中 12 月 3 日的 KOL 追问，再选 08:44:23 的查询。图中突出 3 张表和 2 条连线，展开能核对 4 对字段和同一个查询编号。</td></tr>
+<tr><td><b>跨业务引用可追溯</b></td><td>Agent 调用记录</td><td>两份 KOL 测试简报都查过 PR 刊登表，只有第二份在产品名旁引用了具体报道。两轮都标“本轮查过”，只有第二份标“回答中明确引用”，能从原句打开那篇报道。</td></tr>
+<tr><td><b>执行与目录可分别核对</b></td><td>Agent 调用记录</td><td>核对字段吻合、实际关联未登记、只查两表且无可识别关联、目录不可读四种情况。未登记的实线仍可见。明确采用另用带关系编号的工具事件验收。</td></tr>
+<tr><td><b>新轮次与沿用资料可核对</b></td><td>Agent 调用记录</td><td>从获准的 Agent 入口发起新问题，刷新可见，重复同步只保留一份。历史 PR 追问显示 0 次工具调用。另设追问只引用上轮已读出处，须同时看到「本轮无新查询」和「引用上一轮资料」，并能返回原读取事件。缺日志和查询失败各自呈现。</td></tr>
+<tr><td><b>权限和刷新有效</b></td><td>四个菜单</td><td>用 A、B 和兼管 A/B 的身份测试查询、预览、图谱、回放和缓存。切换任务或撤回授权后原入口须再鉴权。模拟来源不可用，保留最近成功时间并标记影响范围。</td></tr>
 </tbody>
 </table>
 
 <h3>后续加入的一级菜单</h3>
 <p>四个菜单上线后，下面三个页面按阶段作为新的一级菜单加进来，和前四个并列，一共七个。原方案的“依据与回放”不再单独设菜单：阶段 1 证据对象和引用校验上线后，直接加进 Agent 调用记录；封存题集的评测也放在那里，作为“评测”页签。</p>
 <table class="stack">
-<thead><tr><th>菜单</th><th>什么时候加</th><th>前提</th></tr></thead>
+<thead><tr><th>菜单</th><th>什么时候加</th><th>前提</th><th>做什么</th></tr></thead>
 <tbody>
-<tr><td><b>项目档案</b></td><td>阶段 1</td><td>试点项目的飞书台账同步，项目编号统一。</td></tr>
-<tr><td><b>起草与审核</b></td><td>阶段 1 起草，阶段 2 审核写回</td><td>上下文服务和回答契约。对应触脉的 Agent Playground。</td></tr>
-<tr><td><b>资料投递</b></td><td>阶段 2</td><td>飞书应用同步和导入契约。对应触脉的 Enrichment Center。</td></tr>
+<tr><td><b>项目档案</b></td><td>阶段 1</td><td>试点项目的飞书台账同步，项目编号统一</td><td>一页看全一个项目：六类资料的完整度、内容版本链（任务、脚本、成片、原帖、观测、复盘），缺口显示负责人和回看时间。</td></tr>
+<tr><td><b>起草与审核</b></td><td>阶段 1 起草，阶段 2 审核写回</td><td>上下文服务和回答契约</td><td>Agent 起草时每句标明事实、用户原话、推断或待补，并附证据编号。审核人通过或退改，意见写回审核表。对应触脉的 Agent Playground。</td></tr>
+<tr><td><b>资料投递</b></td><td>阶段 2</td><td>飞书应用同步和导入契约</td><td>粘贴飞书链接或拖入文件，自动识别客户、项目和类型，显示新增、变更、相同的条数，确认后入库并自动回读核对。对应触脉的 Enrichment Center。</td></tr>
 </tbody>
 </table>
 <details class="later"><summary>展开后续页面的线框</summary>
@@ -778,7 +768,7 @@ details.later summary:hover{color:var(--mag)}
 <div class="row"><span>历史内容</span><div class="meter"><i style="--p:70%"></i></div><em>3 个可比</em></div>
 <div class="row"><span>表现指标</span><div class="meter"><i class="lo" style="--p:50%"></i></div><em>缺后台洞察</em></div>
 <div class="row"><span>原件与许可</span><div class="meter"><i class="lo" style="--p:20%"></i></div><em>缺母片授权</em></div>
-<ul class="chain"><li>任务</li><li>脚本 7 版</li><li class="gap">成片 待关联</li><li>原帖 #1456</li><li>观测 4 次</li><li class="gap">复盘 待补</li></ul>
+<ul class="chain"><li>任务</li><li class="gap">所用脚本 待关联</li><li class="gap">成片 待关联</li><li>案例 #1456 的原帖</li><li>观测 4 条</li><li class="gap">复盘 待补</li></ul>
 </div></div>
 <div class="wf"><h4>资料投递 <small>替代人工搬运</small></h4><div class="bd">
 <div class="drop">粘贴飞书链接，或把文件拖到这里</div>
@@ -788,19 +778,20 @@ details.later summary:hover{color:var(--mag)}
 <p class="note" style="margin:10px 0 0">入库后自动回读核对；同一批重跑，新增应为 0。</p>
 </div></div>
 <div class="wf"><h4>起草与审核 <small>任务：为下轮拍摄写两版开头</small></h4><div class="bd draft">
-<p><span class="tag t-f">事实</span>这条原帖 12 月 2 日累计播放 9,645,008 次。 <small>ev_obs_1456_1202</small></p>
-<p><span class="tag t-q">用户原话</span>一条留言谈到返岗前的家庭交接。 <small>FBP00473</small></p>
+<p><span class="tag t-f">事实</span>这条原帖 12 月 2 日累计播放 9,645,008 次。 <small>ev_c001_obs_1456_20261202_plays</small></p>
+<p><span class="tag t-q">用户原话</span>“a lot more than positioning” <small>FBP00473 · 比较瓶喂与直接亲喂的留言节选</small></p>
+<p><span class="tag t-i">团队选题</span>返岗前，先练一次家庭交接。 <small>季度选题 P11</small></p>
 <p><span class="tag t-i">推断</span>“返岗前先练一次交接”值得单独拍一条。</p>
 <p><span class="tag t-g">待补</span>后台完播率未提供，还不能判断开头的留存。</p>
 <div class="btns" style="margin-top:12px"><span class="pri">通过</span><span>退改并写意见</span></div>
 </div></div>
 <div class="wf"><h4>调用记录 · 阶段 1 <small>加证据和引用校验</small></h4><div class="bd">
 <div class="cnt"><div><b>23</b>检索到</div><div><b>8</b>读取</div><div><b>5</b>引用</div><div><b>3</b>采用</div></div>
-<ul class="chk"><li class="ok">✓ 引用都在本次读取范围内</li><li class="ok">✓ 只用到 c001 的记录</li><li class="no">✗ 1 句指标缺采集时间，已退回重写</li></ul>
+<ul class="chk"><li class="ok">✓ 已定位本轮或经重新授权的原读取事件</li><li class="ok">✓ 只用到 c001 的记录</li><li class="no">✗ 1 句指标缺采集时间，已退回重写</li></ul>
 <div class="calls">get_task_context(T-0412)　0.8 s<br>search_evidence("返岗 交接")　1.2 s<br>read_source(FBP00473)<br>get_metric_series(1456, plays)</div>
 </div></div>
 </div>
-<p class="note" style="margin-top:12px">线框中的比例、任务号和计数是示意。#1456、9,645,008 次播放、4 次观测和留言 FBP00473 取自已入库记录；“型号待核”“缺后台洞察”“缺母片授权”是 12 月 2 日核查列出的实际缺口。</p>
+<p class="note" style="margin-top:12px">线框中的比例、任务号和计数是示意。#1456、9,645,008 次播放、4 条观测记录和留言 FBP00473 取自已入库记录；“型号待核”“缺后台洞察”“缺母片授权”是 12 月 2 日核查列出的实际缺口。</p>
 </details>
 </div></section>
 
@@ -809,21 +800,21 @@ details.later summary:hover{color:var(--mag)}
 <div class="gantt" aria-label="四个阶段的时间安排">
 <div class="gr"><span></span><div class="ticks"><span style="--x:0%">第 0 周</span><span style="--x:14.29%">2</span><span style="--x:28.57%">4</span><span style="--x:42.86%">6</span><span style="--x:57.14%">8</span><span style="--x:71.43%">10</span><span style="--x:85.71%">12</span><span style="--x:100%">14</span></div></div>
 <div class="gr"><b>阶段 0 打底</b><div class="track"><span class="bar" style="--l:0%;--w:14.29%">约 2 周</span></div></div>
-<div class="gr"><b>阶段 1 跑通一个项目</b><div class="track"><span class="bar m" style="--l:14.29%;--w:28.57%">约 4 周</span></div></div>
+<div class="gr"><b>阶段 1 首版与单项目试点</b><div class="track"><span class="bar m" style="--l:14.29%;--w:28.57%">约 4 周</span></div></div>
 <div class="gr"><b>阶段 2 三业务共用</b><div class="track"><span class="bar" style="--l:42.86%;--w:42.86%">约 6 周</span></div></div>
 <div class="gr"><b>阶段 3 常态运营</b><div class="track"><span class="bar o" style="--l:85.71%;--w:14.29%">持续</span></div></div>
 <div class="gr"><b>并行 四个一级菜单</b><div class="track"><span class="bar w" style="--l:0%;--w:42.86%">约 6 周 · 只读</span></div></div>
 </div>
 <table class="stack">
-<thead><tr><th>阶段</th><th>做什么</th><th>怎样算完成</th></tr></thead>
+<thead><tr><th>阶段</th><th>周期</th><th>做什么</th><th>怎样算完成</th></tr></thead>
 <tbody>
-<tr><td><b>0 打底</b></td><td>定下待拍板的六件事。建仓库骨架。现有云资源写进 Terraform。在现有 38 张表上加行级策略，收窄服务账号。打开调用记录插件。整理种子题集，跑出基线分。工作台四个一级菜单开工，只读。</td><td>三种越权方式全部被拦。每次 Agent 调用在 BigQuery 里可查。基线分有记录。</td></tr>
-<tr><td><b>1 跑通一个项目</b></td><td>选定试点。飞书、视频工作台和平台导出只读同步。原件分页、分秒抽取。上下文服务第一版，先跑在现有表上。回答契约和引用校验。工作台四个一级菜单按 c001 验收，KOL、PR 的调用能回放；再加项目档案和对话，调用记录加上证据对象、引用校验和评测。</td><td>四个一级菜单通过首版验收。从原帖 #1456 一路追到成片版本、审核、表现快照和复盘决定，缺件显示负责人和回看时间。Video 封存集通过率明显高于基线，目标由业务定。</td></tr>
-<tr><td><b>2 三业务共用</b></td><td>KOL、PR 切到共享上下文服务，删除正则分支。统一业务模型和兼容视图。接入 Geoscope。工作台加资料投递，起草审核结果写回。第二个客户做一次隔离演练。</td><td>三个 Agent 用同一套工具。接入新客户只改配置。三条业务线的封存集都不降分。</td></tr>
-<tr><td><b>3 常态运营</b></td><td>平台指标定时快照。复盘沉淀为可复用经验并登记许可。Netlify 看板退役。评估由 Ontology 平台承接业务对象层。</td><td>月度复盘能引用上月决定的后续结果。旧数据源停止写入。</td></tr>
+<tr><td><b>0 打底</b></td><td>约 2 周</td><td>确定试点客户、资料范围和负责人，配置独立查询身份。以已获准的 KOL、PR 会话事件和查询作业建立回放基线，记录覆盖起点。</td><td>A、B 及兼管两家的运营隔离测试通过。至少一轮可从事件定位到实际查询。缺日志如实标记。</td></tr>
+<tr><td><b>1 首版与单项目试点</b></td><td>约 4 周</td><td>先按 c001 验收四个只读入口，补交沿用现有渠道。另选一份真实交付稿，在现有表上试验来源组装、引语校验和盲评。按获准范围试接一个持续更新的来源。</td><td>四菜单按第 7 节独立验收。试点另行记录正确案例、错引退回和运营复评。#1456 已有的原帖与观测可回查，成片、审核、复盘等缺项注明归属和回查安排。</td></tr>
+<tr><td><b>2 三业务共用</b></td><td>约 6 周</td><td>按试点结果扩展上下文服务、同步与评测。审批写回和资料投递单独验收。仅对已由业务核准的对象试迁统一模型，按第 4 节完成写入切换及回退演练后再启用兼容视图。</td><td>三类 Agent 各以真实交付验证。第二个客户重复隔离验收，迁移对象逐批对账，封存集按业务分别计分。</td></tr>
+<tr><td><b>3 常态运营</b></td><td>持续</td><td>平台指标定时快照。复盘沉淀为可复用经验并登记许可。Netlify 看板退役。评估由 Ontology 平台承接业务对象层。</td><td>月度复盘能引用上月决定的后续结果。旧数据源停止写入。</td></tr>
 </tbody>
 </table>
-<p class="note" style="margin-top:12px">周期按一到两名工程师粗估，实际取决于人手和飞书授权进度。</p>
+<p class="note" style="margin-top:12px">四个只读菜单与阶段 0 同时开工，约 6 周是按一到两名工程师的粗估。首版发布门槛是四菜单可查、真实回放可核对、客户隔离通过。飞书同步、工作台内对话、评测页签及业务写回分别试点，不作为开放只读工作台的前置条件。</p>
 </div></section>
 
 <section class="band" id="keep"><div class="in">
@@ -849,7 +840,7 @@ details.later summary:hover{color:var(--mag)}
 <div class="col"><h3><i style="background:var(--mag)"></i>停止</h3><ul class="tight">
 <li>针对考题写正则</li>
 <li>在没有真实样本的表上逐字段审查</li>
-<li>KOL、PR 各维护一套监测表</li>
+<li>完成题单、轮次、引用证据对账后再退役重复写入</li>
 <li>用一次性快照代表现状</li>
 <li>由 Agent 手工逐条搬运业务数据入库</li>
 </ul></div>
@@ -859,12 +850,12 @@ details.later summary:hover{color:var(--mag)}
 <section class="band sea" id="decisions"><div class="in">
 <h2>开工前需要拍板的六件事</h2>
 <ol class="dec">
-<li><p><b>每类数据以哪个系统为准。</b></p><p>建议：GEO 监测以 Geoscope 为准；项目、合作、稿件台账以飞书多维表格为准；脚本和分镜以视频工作台为准；平台表现以平台导出为准；Netlify 看板只作历史。</p></li>
-<li><p><b>试点项目。</b></p><p>建议美国哺乳枕：#1456 原帖和 4 次观测已入库，视频工作台有同品类护理枕项目的 7 个脚本版本条目和 28 个分镜，三条业务都讨论过这个案例。Air 1 作备选。</p></li>
+<li><p><b>每类数据以哪个系统为准。</b></p><p>GEO 监测拟以 Geoscope 为主来源，经题单、轮次和证据对账后启用。项目与合作拟依飞书台账，脚本与分镜依视频工作台，平台表现依平台导出。各来源由业务负责人确认。</p></li>
+<li><p><b>试点项目。</b></p><p>建议选择美国哺乳枕。案例 #1456 有原帖和 4 条观测记录。同品类项目另有 7 个脚本版本条目、28 个分镜，可用作参考，具体成片与脚本的关联仍待核实。</p></li>
 <li><p><b>资料投递入口。</b></p><p>建议业务继续用飞书。Leap 建一个飞书应用，只读同步约定的文件夹和多维表格；客户空间里的资料先走导出。</p></li>
 <li><p><b>每类来源的负责人。</b></p><p>交接表里“实际对接人”一列目前全空。建议每类来源指定一人，写进同步配置，缺口在资产总览的待核对里按人显示。</p></li>
 <li><p><b>Ontology 平台的位置。</b></p><p>建议先用 Google Cloud 原生的薄层。上下文服务的工具按 Ontology MCP 的形态设计，阶段 3 再评估由它承接业务对象层。</p></li>
-<li><p><b>前台。</b></p><p>建议以工作台内嵌对话为主，不受许可影响。Gemini Enterprise 恢复许可后作为第二入口。</p></li>
+<li><p><b>前台。</b></p><p>首版保留四个只读入口。工作台内嵌对话与 Gemini Enterprise 作为后续入口分别评估，当时核实许可和运行费用。</p></li>
 </ol>
 </div></section>
 
@@ -874,12 +865,12 @@ details.later summary:hover{color:var(--mag)}
 <thead><tr><th>用途</th><th>选型</th><th>出处</th></tr></thead>
 <tbody>
 <tr><td><b>上下文服务</b></td><td>自建 Python 服务，部署在 Cloud Run，以 MCP 提供工具。查询类工具也可以用 MCP Toolbox 的配置来定义，它能把登录身份里的字段映射成查询参数。</td><td><a href="https://googleapis.github.io/genai-toolbox/resources/authservices">Toolbox 身份服务</a> · <a href="https://cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox">BigQuery 与 Toolbox</a></td></tr>
-<tr><td><b>调用记录</b></td><td>首版读 Agent Engine 的会话事件和 BigQuery 作业记录。阶段 0 再打开 ADK 的 BigQuery Agent Analytics 插件，把工具调用等事件写进 agent_events 表，目前是预览功能。</td><td><a href="https://google.github.io/adk-docs/observability/bigquery-agent-analytics">ADK 文档</a> · <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BigQuery 文档</a></td></tr>
+<tr><td><b>调用记录</b></td><td>首版读 Agent Engine 会话事件和 BigQuery 作业记录。可另在指定 ADK 运行实例试用 BigQuery Agent Analytics 插件。登记 Agent、覆盖起点、日志权限和缺失情况，用真实新轮次验证。</td><td><a href="https://google.github.io/adk-docs/observability/bigquery-agent-analytics">ADK 文档</a> · <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BigQuery 文档</a></td></tr>
 <tr><td><b>工作台对话</b></td><td>AG-UI 协议，用 ag_ui_adk 中间件把 ADK Agent 接到 CopilotKit 前端。</td><td><a href="https://adk.dev/integrations/ag-ui/">ADK 集成说明</a> · <a href="https://developers.googleblog.com/en/delight-users-by-combining-adk-agents-with-fancy-frontends-using-ag-ui/">Google 开发者博客</a></td></tr>
 <tr><td><b>原件抽取</b></td><td>BigQuery ObjectRef 加 AI.GENERATE，可处理 PDF 和视频。视频每次只处理前 2 分钟，长视频要分段。</td><td><a href="https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data">多模态数据</a> · <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate">AI.GENERATE</a></td></tr>
-<tr><td><b>客户隔离</b></td><td>BigQuery 行级访问策略、授权视图。</td><td><a href="https://cloud.google.com/bigquery/docs/row-level-security-intro">行级安全</a> · <a href="https://cloud.google.com/bigquery/docs/authorized-views">授权视图</a></td></tr>
+<tr><td><b>客户隔离</b></td><td>首版建议客户专属查询身份访问该客户授权视图。行级策略为可选方案，验收须核对实际运行身份。</td><td><a href="https://cloud.google.com/bigquery/docs/row-level-security-intro">行级安全</a> · <a href="https://cloud.google.com/bigquery/docs/authorized-views">授权视图</a></td></tr>
 <tr><td><b>建模与断言</b></td><td>Dataform，SQL 转换和断言都放在仓库里。</td><td><a href="https://cloud.google.com/dataform/docs/overview">Dataform 概览</a></td></tr>
-<tr><td><b>全文检索</b></td><td>BigQuery 搜索索引和 SEARCH 函数，数据量大了再加向量检索。</td><td><a href="https://cloud.google.com/bigquery/docs/search-intro">搜索索引</a></td></tr>
+<tr><td><b>全文检索</b></td><td>精确名称、编号和关键词优先用结构化查询或全文检索。对同义表述、相似场景等语义需求，以标注样例比较召回与成本后再决定是否增加向量检索。</td><td><a href="https://cloud.google.com/bigquery/docs/search-intro">搜索索引</a></td></tr>
 </tbody>
 </table>
 </div></section>
@@ -893,24 +884,25 @@ details.later summary:hover{color:var(--mag)}
 <tr><td>预览功能会变，比如调用记录插件和 Context Sets</td><td>只依赖 BigQuery 里的表结构。插件不可用时改用 ADK 回调自己写。</td></tr>
 <tr><td>视频理解对短镜头不准</td><td>按秒段抽取，关键镜头人工抽检画面帧；长视频分段处理。</td></tr>
 <tr><td>业务觉得补资料麻烦</td><td>只需放进约定的飞书文件夹。缺口按负责人显示在资产总览的待核对里，不再另发表格。</td></tr>
-<tr><td>迁移期新旧表并存</td><td>兼容视图加新旧对账。旧表进入只读回退期，演练一次回退后再归档。</td></tr>
+<tr><td>迁移期新旧表并存</td><td>写入清单、切换批次、增量和回退责任人均已核对后才放行。旧表名切为只读视图前，须验证所有写入任务已迁移。</td></tr>
 </tbody>
 </table>
 </div></section>
 </main>
 
 <footer class="band"><div class="in">
-<p><b>依据材料</b>　数字均按材料注明的核查日期引用。</p>
+<p><b>依据材料</b>　数字均按材料注明的核查日期引用。Google Cloud 接口与分页、权限和区域参数见<a href="./Leap%20知识资产工作台首版方案.docx">首版方案接口附录</a>。</p>
 <ul>
 <li>Jay 与 Codex 的项目对话，2026 年 10 月 26 日至 12 月 5 日</li>
 <li>jayzfong/leap-kc 仓库：《Leap 知识资产工作台首版方案》</li>
+<li>《Agent 逐轮读表与连线核对》（2026 年 12 月 4 日），以会话事件、BigQuery 作业历史和 Catalog 规则核对查询。另据《Video Agent 开拍稿复测与逐镜试听》（12 月 3 日）复查 FBP00473 与季度选题 P11。</li>
 <li>补充附件：《BigQuery 多客户数据整理方案》《Video 业务总体方案》《KOL 与 PR 逐表数据更新清单》《业务资料首批交接与回填》《业务资料交付框架与讨论提纲》《Leap 业务 Agent 讨论纪要》《三业务架构的 79 项能力与核验结果》，以及 KOL Agent 线上源码</li>
 </ul>
 </div></footer>
 
 <script>
 {
-const ST=[['立项与任务书','未入库',0],['资料投递','客户桶 0 份',0],['登记与抽取','只登记过一批',1],['组装上下文','Agent 自写 SQL',1],['Agent 起草','KOL、PR 已上线',2],['人工审核','没有审核记录',0],['发布登记','快照加手工补录',1],['效果快照','没有定期追加',1],['复盘与决定','表已建，0 条',0]];
+const ST=[['立项与任务书','未入库',0],['资料投递','客户桶 0 份',0],['登记与抽取','历史批次与视频样例',1],['组装上下文','Agent 自写 SQL',1],['Agent 起草','KOL、PR 已上线',2],['人工审核','没有审核记录',0],['发布登记','快照加手工补录',1],['效果快照','没有定期追加',1],['复盘与决定','表已建，0 条',0]];
 const fig=document.getElementById('loop');
 const svg=fig.querySelector('svg');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -934,7 +926,7 @@ for(let i=0;i<4;i++)o+=chev(xl+st*(i+.5),ty,0);
 for(let j=0;j<3;j++)o+=chev(xr-st*(j+1),by,180);
 o+=chev(xr+r,(ty+by)/2,90)+chev(xl-r,(ty+by)/2,-90);
 const cx=(P[2][0]+P[4][0])/2;
-o+=`<text class="k-a" x="${cx}" y="${ty+42}" text-anchor="middle">棕线是现在真正在跑的一段</text><text class="k-a" x="${cx}" y="${ty+60}" text-anchor="middle">依赖 10 月 28 日的快照</text>`;
+o+=`<text class="k-a" x="${cx}" y="${ty+42}" text-anchor="middle">棕线是现在真正在跑的一段</text><text class="k-a" x="${cx}" y="${ty+60}" text-anchor="middle">KOL、PR 历史快照与 Video 样例</text>`;
 o+=`<text class="k-m" x="${xl+16}" y="${(ty+by)/2+5}">复盘结论带回下次立项</text>`;
 P.forEach((p,i)=>{const [n,t,s]=ST[i];o+=stop(p[0],p[1],s);
 if(p[2]==='t')o+=`<text class="k-n" x="${p[0]}" y="${ty-38}" text-anchor="middle">${esc(n)}</text><text class="k-t" x="${p[0]}" y="${ty-20}" text-anchor="middle">${esc(t)}</text>`;
