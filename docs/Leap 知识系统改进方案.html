@@ -299,7 +299,7 @@ details.later summary:hover{color:var(--mag)}
 <p class="lede">六周里，库表、目录和三个 Agent 都搭起来了，但回路的两头还没接上：资料基本停在 10 月 28 日那次采集，Agent 的失分集中在取证和引用，审核和复盘的结论也回不到系统。方案要做三件事：<b>让资料持续回流</b>，<b>按任务组装带出处的上下文</b>，<b>把审核和复盘结果写回</b>。</p>
 <p>第一步先交付四个只读入口：运营能看清项目有哪些资料，也能从 Agent 的回答查到它实际读了什么、引用了什么。同时选一个项目试验交稿前的引用校验。持续同步和结果写回，等试点跑通后再接。</p>
 <p class="note"><b>数字的口径。</b> 文中的数量都是核查当天的记录。KOL、PR 来自 10 月 28 日那次采集，Video 之后有少量人工补录。各项目仍要按本期的客户、项目、周期和用途对照资料清单，缺的部分通过现有渠道补交。</p>
-<p class="meta">依据 2026 年 10 月 26 日至 12 月 5 日的项目对话、leap-kc 仓库和补充附件　·　2026 年 12 月 6 日修订</p>
+<p class="meta">V1 定稿评审版　·　2026 年 12 月 6 日修订　·　依据 2026 年 10 月 26 日至 12 月 5 日的项目对话、leap-kc 仓库和补充附件</p>
 </div>
 <div class="figs" aria-label="现状的四个数字">
 <div><b>0 份</b><span>Momcozy 专属文件桶里的业务原件（11 月 30 日核查）</span></div>
@@ -959,7 +959,9 @@ details.later summary:hover{color:var(--mag)}
 <tr><td>editorial_items → media</td><td>该稿件计划投放的目标媒体。客户编号 + 媒体编号。</td><td>160 / 160</td><td>补登记目标媒体关系。实际刊登在哪家，以有原文的刊登记录为准。</td></tr>
 <tr><td>publication_observations → publications</td><td>每条刊登观测对应的刊登页。客户编号 + 刊登页编号。</td><td>360 / 360</td><td>补登记观测与刊登页关系。同一页可承载多次观测。</td></tr>
 </tbody></table>
-<p>配置记录两端完整表名、字段对应、业务含义、维护人及核准版本。同步先读取现有规则，按表对和字段映射比较差异。核准的字段组合改标人工登记（USER），同一条目里其余组合保留原来源；写回时要连同其余组合整组提交，只提交一组会把其他组删掉。核准过的条目设为用户维护（userManaged），之后的自动扫描不再改动。同步后按字段和值回读，再跑一次应为零差异。尚待核准的关系继续显示原状态。 <a href="https://docs.cloud.google.com/knowledge-catalog/docs/use-data-insights-structured-data">Google Cloud 关系更新说明</a></p>
+<p>配置记录两端完整表名、字段对应、业务含义、维护人及核准版本。维护人逐组核准业务含义，Jay 确认发布后再同步到线上目录。</p>
+<p><b>字段组与整条关系的维护。</b> 以媒体观测与媒体站点为例，核准 <code>client_id + media_id</code> 后，只把这个字段组合的 <code>inferenceSource</code> 设为 <code>USER</code>。只含 <code>media_id</code> 的组合保留 <code>QUERY_HISTORY</code>。部分核准时保留条目原有的 <code>userManaged</code> 设置。只有维护人明确接管整条关系时，才将 <code>userManaged</code> 设为 <code>true</code>，之后自动扫描会跳过这条关系的所有字段组合。</p>
+<p><b>同步与复核。</b> 写入前先读取完整的 <code>schema-join</code>，保留其余字段组合和属性，再提交完整切面。只提交一组会覆盖其余组合。写后回读，逐项核对字段、来源和维护设置。同一配置再跑一次应为零差异。 <a href="https://docs.cloud.google.com/knowledge-catalog/docs/use-data-insights-structured-data">Google Cloud 关系更新说明</a></p>
 <p class="note" style="margin-top:12px">四个只读菜单和阶段 0 同时开工，约 6 周，按一到两名工程师粗估。首版上线的门槛只有三条：四个菜单能查、真实回放能核对、客户隔离测试通过。飞书同步、工作台里的对话、评测页签和业务写回各自试点，不挡只读工作台上线。</p>
 </div></section>
 
